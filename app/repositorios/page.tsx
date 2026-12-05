@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, BookOpen, Monitor, Server } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, BookOpen, FlaskConical, Monitor, Server } from 'lucide-react'
 import Link from 'next/link'
 import { CabecalhoSite } from '@/components/brand/layout/CabecalhoSite'
 import { RodapeSite } from '@/components/brand/layout/RodapeSite'
@@ -18,8 +18,8 @@ const repositorios = [
   },
   {
     nome: 'Frontend',
-    repo: 'Cintriano/EnadeX_Frontend',
-    href: 'https://github.com/Cintriano/EnadeX_Frontend',
+    repo: 'EnadeX/EnadeX_Frontend',
+    href: 'https://github.com/EnadeX/EnadeX_Frontend',
     descricao: 'Este site: a página inicial e os painéis interativos dos quatro subprojetos.',
     tags: ['Next.js', 'React', 'Tailwind'],
     icon: Monitor,
@@ -31,6 +31,14 @@ const repositorios = [
     descricao: 'Fases do projeto, entregáveis e a documentação de cada subprojeto.',
     tags: ['Markdown', 'Obsidian'],
     icon: BookOpen,
+  },
+  {
+    nome: 'Análises do MultiENADE',
+    repo: 'EnadeX/MultiENADE_Analises',
+    href: 'https://github.com/EnadeX/MultiENADE_Analises',
+    descricao: 'Scripts de verificação, resultados e figuras do artigo do MultiENADE, com instruções de reprodução.',
+    tags: ['Python', 'Reprodutibilidade'],
+    icon: FlaskConical,
   },
 ]
 
@@ -47,10 +55,10 @@ export default function Repositorios() {
         <p className="text-small font-medium text-accent">Código aberto</p>
         <h1 className="mt-2 text-h1 text-ink">Repositórios do projeto</h1>
         <p className="mt-4 max-w-2xl text-body text-ink-muted">
-          O EnadeX é dividido em três repositórios no GitHub: o backend com as análises, o frontend com a interface e a documentação do projeto.
+          O EnadeX é dividido em quatro repositórios no GitHub: o backend com as análises, o frontend com a interface, a documentação do projeto e as análises reproduzíveis do artigo do MultiENADE.
         </p>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
+        <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {repositorios.map(({ nome, repo, href, descricao, tags, icon: Icon }) => (
             <a
               key={nome}

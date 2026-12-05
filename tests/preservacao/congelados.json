@@ -2,7 +2,7 @@
   "lib/multienade/api.ts": "360ea29b694f49af7ed1dbcc08f26b40180391aed099d261c317893ca8d2ba5c",
   "lib/multienade/utils.ts": "bc47e5b431de89a817a6d6f5eed70191ef76e136a807cb8155df7fe3045ba24f",
   "lib/multienade/metodologia.ts": "e7c88dcab9fe5e5aaae7d73e9782bfbf3b13fb2a76943d20c8eac26a2f0d3c0f",
-  "lib/e-xplainenade/api.ts": "83a8c0e83245112ae24413cbb37d7f106ab77ba6b41507723bf271c940fe0b90",
+  "lib/e-xplainenade/api.ts": "530cdda065ca130b1d0cf5744577fd21c2265dea669aeaa4efb893673b64d895",
   "lib/enade-time/api.ts": "f170d3b7648a5893e33456c5d531ca99ef24f5cae7fcf60fb22b5b1d1157ea43",
   "lib/enade-time/amostra.ts": "1f4cad41e12c4e5d462cb78d08a72797aa7401e0cf60d7100d0efb0ae53e69e4",
   "lib/enade-time/benchmark.ts": "4ed0d1572fe06ed44c88fa90e5c5285982a61d1ea00b198dfe022875db77f596",

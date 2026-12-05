@@ -70,8 +70,8 @@ export default function EnadeTimeSobre() {
               <div className="text-ink-muted">
                 FastAPI + psycopg2 (<code>enade_time/</code> no EnadeX, rotas em{' '}
                 <code>/api/enade-time</code>), pool de conexões preguiçoso, sem ORM. Quando o banco
-                está fora, responde 503 em vez de derrubar a API. CORS restrito ao frontend em{' '}
-                <code>localhost:3000</code>.
+                está fora, responde 503 em vez de derrubar a API. Em produção, site e API ficam na
+                mesma origem (<code>enadex.org</code>), atrás de uma borda nginx com cache.
               </div>
             </div>
           </div>

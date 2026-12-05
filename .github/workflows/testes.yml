@@ -1,0 +1,85 @@
+# Testes do frontend em todo PR e em todo push no master: tipos (tsc), vitest e Playwright em modo simulado (as
+# chamadas a /api/* são interceptadas pelos próprios testes; não precisa de backend).
+#
+# O Playwright roda na imagem oficial em Linux, a mesma plataforma das baselines *-linux.png. A versão da imagem
+# acompanha a do @playwright/test no pnpm-lock.yaml: ao atualizar um, atualize o outro.
+#
+# Retratos que mudaram de propósito: Actions → Testes → Run workflow → "regravar_retratos". Os PNGs novos saem como o
+# artefato "retratos-linux" (nada é commitado sozinho); confira cada um antes de commitar.
+name: Testes
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      regravar_retratos:
+        description: Regravar os retratos *-linux.png que mudaram (saem como artefato)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testes-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unitarios:
+    name: Tipos e vitest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: pnpm (versão do packageManager)
+        run: npm install -g "$(node -p "require('./package.json').packageManager.split('+')[0]")"
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Tipos (o next.config ignora erros de tipo no build)
+        run: pnpm exec tsc --noEmit
+
+      - run: pnpm test
+
+  e2e:
+    name: Playwright (simulado, Linux)
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.1-noble
+      options: --ipc=host
+    env:
+      CI: '1'
+      HOME: /root
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: pnpm (versão do packageManager)
+        run: npm install -g "$(node -p "require('./package.json').packageManager.split('+')[0]")"
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Playwright
+        run: pnpm exec playwright test --workers=2 ${{ inputs.regravar_retratos && '--update-snapshots=changed' || '' }}
+
+      - name: Resultados (diferenças de retrato, traços)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-resultados
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Retratos regravados
+        if: ${{ inputs.regravar_retratos }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: retratos-linux
+          path: tests/e2e/**/*-linux.png
+          retention-days: 14
