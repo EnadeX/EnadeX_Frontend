@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import { ThemeScript } from '@/components/brand/ThemeScript'
+import { SITE_URL } from '@/lib/site'
 import './globals.css'
 
 // Poppins só em 400 e 500 (manual p. 11). Fica disponível como --font-poppins, usada por --font-brand.
@@ -15,6 +16,8 @@ const poppins = localFont({
 })
 
 export const metadata: Metadata = {
+  // Base das URLs absolutas (og:image, twitter:image). Sem ela, fora da Vercel, saía http://localhost:3000/...
+  metadataBase: new URL(SITE_URL),
   title: 'EnadeX',
   description: 'Plataforma integrada para análise multidimensional e explicável dos microdados do ENADE.',
   generator: 'EnadeX',

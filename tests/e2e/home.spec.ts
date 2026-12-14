@@ -83,7 +83,7 @@ test.describe('Tela 1 · home', () => {
     await page.getByRole('link', { name: /Repositório/ }).click()
     await expect(page).toHaveURL(/\/repositorios$/)
     await expect(page.getByRole('heading', { level: 1, name: 'Repositórios do projeto' })).toBeVisible()
-    await expect(page.locator('a[href^="https://github.com/"]')).toHaveCount(3)
+    await expect(page.locator('a[href^="https://github.com/"]')).toHaveCount(4)
     await page.getByRole('link', { name: /Voltar/ }).click()
     await expect(page).toHaveURL(/\/$/)
   })
