@@ -184,8 +184,9 @@ export interface CoefRow {
   erro_padrao_robusto: number
   p_valor_robusto: number
   // IC 95% com erro-padrão robusto: o usado na decisão (o ic_*_95 acima é o clássico).
-  ic_inf_95_robusto: number
-  ic_sup_95_robusto: number
+  // Opcionais: o backend anterior não os enviava (a tela cai no IC clássico).
+  ic_inf_95_robusto?: number
+  ic_sup_95_robusto?: number
 }
 
 // Uma linha por termo: o mesmo modelo ajustado como WLS e como OLS sem pesos,
@@ -206,9 +207,11 @@ export interface ComparisonRow {
   p_ols_robust: number
   sinal_diverge: boolean
   signif_diverge: boolean
-  // |coef_wls − coef_ols| / maior dos dois, em módulo; magnitude_diverge = dif_rel > limiar (0,25).
-  dif_rel: number
-  magnitude_diverge: boolean
+  // dif_rel = |coef_wls − coef_ols| / maior dos dois, em módulo (todos os termos).
+  // magnitude_diverge = dif_rel > limiar_magnitude E p HC3 < 0,05 em WLS ou OLS (regra de triagem).
+  // Opcionais: ausentes no backend anterior.
+  dif_rel?: number
+  magnitude_diverge?: boolean
 }
 
 // Diagnóstico do OLS sem pesos — o que justifica (ou não) ponderar por QT_ALUNOS.
@@ -283,6 +286,8 @@ export interface HipoteseResponse {
   coef_table: CoefRow[]
   comparison_table: ComparisonRow[]
   cov_type: string
+  // Limiar da regra de magnitude (0,25). Opcional: ausente no backend anterior.
+  limiar_magnitude?: number
   vif_table: VifRow[]
   residuals_diag: ResidualsDiag
   diagnostics_ols: DiagnosticsOls

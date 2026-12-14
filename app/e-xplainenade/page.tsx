@@ -103,6 +103,8 @@ export default function EXplainEnadePage() {
   const [loading, setLoading] = useState(false)
   const [erro, setErro] = useState<string | null>(null)
   const [resultado, setResultado] = useState<HipoteseResponse | null>(null)
+  // Limiar da regra de magnitude vem da API (0,25); 25 só se o backend for anterior ao campo.
+  const limiarMagnitudePct = Math.round((resultado?.limiar_magnitude ?? 0.25) * 100)
 
   // A requisição que GEROU o `resultado` exibido. O PDF usa esta, não o formulário atual: antes,
   // mexer no formulário depois de rodar fazia o PDF sair com outra hipótese que a da tela.
@@ -654,7 +656,7 @@ export default function EXplainEnadePage() {
                             <td className="py-2 pr-4 font-medium text-ink">{labelFor(row.variavel)}</td>
                             <td className="py-2 pr-4">{formatCoef(row.coeficiente)}</td>
                             <td className="py-2 pr-4">{formatP(row.p_valor_robusto)}</td>
-                            <td className="py-2 pr-4 text-ink-muted">[{row.ic_inf_95_robusto.toFixed(2)} ; {row.ic_sup_95_robusto.toFixed(2)}]</td>
+                            <td className="py-2 pr-4 text-ink-muted">[{(row.ic_inf_95_robusto ?? row.ic_inf_95).toFixed(2)} ; {(row.ic_sup_95_robusto ?? row.ic_sup_95).toFixed(2)}]</td>
                             <td className="py-2 pr-4">
                               {row.p_valor_robusto < 0.05 ? (
                                 <span className="inline-flex items-center gap-1 text-success"><CheckCircle2 className="size-3.5" /> Sim</span>
@@ -679,8 +681,10 @@ export default function EXplainEnadePage() {
                   <p className="mt-1 text-small text-ink-muted">
                     O mesmo modelo como WLS (principal, peso = alunos presentes) e como OLS sem pesos, cada um com
                     erro-padrão clássico e robusto ({resultado.cov_type}). Linhas em amarelo mudam de sinal, de
-                    significância (p &lt; 0,05) ou de magnitude (diferença relativa &gt; 25%) conforme o ajuste. WLS e OLS não
-                    formam um intervalo: os dois ajustes são reportados lado a lado.
+                    significância (p &lt; 0,05) ou de magnitude conforme o ajuste. A magnitude só é sinalizada quando a diferença
+                    relativa passa de {limiarMagnitudePct}% <strong>e</strong> o termo é significativo (p &lt; 0,05, {resultado.cov_type}) em
+                    pelo menos um dos ajustes; é uma regra de triagem, não um teste de hipótese. A coluna “Dif. rel.” (|β WLS − β OLS| / maior
+                    dos dois) aparece para todos os termos. WLS e OLS não formam um intervalo: os dois ajustes são reportados lado a lado.
                   </p>
                   <div className="mt-3 overflow-x-auto">
                     <table className="w-full text-left text-table-num">
@@ -701,7 +705,7 @@ export default function EXplainEnadePage() {
                         {resultado.comparison_table
                           .filter((row) => row.variavel !== 'Intercept')
                           .map((row) => {
-                            const diverge = row.sinal_diverge || row.signif_diverge || row.magnitude_diverge
+                            const diverge = row.sinal_diverge || row.signif_diverge || !!row.magnitude_diverge
                             return (
                               <tr
                                 key={row.variavel}
@@ -714,7 +718,7 @@ export default function EXplainEnadePage() {
                                 <td className="py-2 pr-4">{formatCoef(row.coef_ols)}</td>
                                 <td className="py-2 pr-4">{formatP(row.p_ols)}</td>
                                 <td className="py-2 pr-4">{formatP(row.p_ols_robust)}</td>
-                                <td className="py-2 pr-4">{Math.round(row.dif_rel * 100)}%</td>
+                                <td className="py-2 pr-4">{row.dif_rel != null ? `${Math.round(row.dif_rel * 100)}%` : '—'}</td>
                                 <td className="py-2">
                                   {diverge ? (
                                     <span className="inline-flex items-center gap-1 text-ink">
@@ -935,9 +939,17 @@ export default function EXplainEnadePage() {
                     <dd>{resultado.reprodutibilidade.cov_type}</dd>
                     <dt className="font-medium text-ink">Aleatoriedade</dt>
                     <dd>{resultado.reprodutibilidade.aleatoriedade}</dd>
+                    <dt className="font-medium text-ink">Commit do código</dt>
+                    <dd className="font-mono text-caption">
+                      <strong className="text-ink">{resultado.reprodutibilidade.versoes?.commit ?? 'desconhecido'}</strong>
+                      {(resultado.reprodutibilidade.versoes?.commit ?? 'desconhecido') === 'desconhecido' && (
+                        <span className="ml-2 font-sans text-ink-muted">(versão do código não informada pelo servidor)</span>
+                      )}
+                    </dd>
                     <dt className="font-medium text-ink">Versões</dt>
                     <dd>
-                      {Object.entries(resultado.reprodutibilidade.versoes)
+                      {Object.entries(resultado.reprodutibilidade.versoes ?? {})
+                        .filter(([lib]) => lib !== 'commit')
                         .map(([lib, v]) => `${lib} ${v}`)
                         .join(' · ')}
                     </dd>
