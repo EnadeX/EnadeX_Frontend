@@ -183,6 +183,9 @@ export interface CoefRow {
   // Mesmo WLS com erros-padrão robustos (tipo em HipoteseResponse.cov_type).
   erro_padrao_robusto: number
   p_valor_robusto: number
+  // IC 95% com erro-padrão robusto: o usado na decisão (o ic_*_95 acima é o clássico).
+  ic_inf_95_robusto: number
+  ic_sup_95_robusto: number
 }
 
 // Uma linha por termo: o mesmo modelo ajustado como WLS e como OLS sem pesos,
@@ -203,6 +206,9 @@ export interface ComparisonRow {
   p_ols_robust: number
   sinal_diverge: boolean
   signif_diverge: boolean
+  // |coef_wls − coef_ols| / maior dos dois, em módulo; magnitude_diverge = dif_rel > limiar (0,25).
+  dif_rel: number
+  magnitude_diverge: boolean
 }
 
 // Diagnóstico do OLS sem pesos — o que justifica (ou não) ponderar por QT_ALUNOS.
@@ -222,6 +228,7 @@ export interface Reprodutibilidade {
   n_cursos_base: number
   n_obs_modelo: number
   hash_base_sha256: string
+  hash_versao_algoritmo?: string
   cov_type: string
   medias_centragem: Record<string, number>
   aleatoriedade: string

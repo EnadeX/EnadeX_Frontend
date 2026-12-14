@@ -631,16 +631,20 @@ export default function EXplainEnadePage() {
                         <tr className="text-ink-muted">
                           <th className="pb-2 pr-4 font-medium">Fator</th>
                           <th className="pb-2 pr-4 font-medium">β</th>
-                          <th className="pb-2 pr-4 font-medium">p-valor</th>
-                          <th className="pb-2 pr-4 font-medium" title={`Erro-padrão robusto a heterocedasticidade (${resultado.cov_type})`}>
-                            EP robusto ({resultado.cov_type})
+                          <th className="pb-2 pr-4 font-medium" title={`p-valor com erro-padrão robusto ${resultado.cov_type}: o usado na decisão`}>
+                            p-valor ({resultado.cov_type})
                           </th>
-                          <th className="pb-2 pr-4 font-medium" title={`p-valor com erro-padrão ${resultado.cov_type}`}>
-                            p robusto ({resultado.cov_type})
+                          <th className="pb-2 pr-4 font-medium" title={`IC 95% com erro-padrão robusto ${resultado.cov_type}`}>
+                            IC 95% ({resultado.cov_type})
                           </th>
-                          <th className="pb-2 pr-4 font-medium">IC 95%</th>
-                          <th className="pb-2 font-medium" title="Sim = coeficiente estatisticamente distinguível de zero (p < 0,05)">
+                          <th className="pb-2 pr-4 font-medium" title={`Sim = coeficiente distinguível de zero (p < 0,05, erro-padrão ${resultado.cov_type})`}>
                             p &lt; 0,05?
+                          </th>
+                          <th className="pb-2 pr-4 font-medium text-ink-muted" title={`Erro-padrão robusto ${resultado.cov_type}`}>
+                            EP ({resultado.cov_type})
+                          </th>
+                          <th className="pb-2 font-medium text-ink-muted" title="p-valor com erro-padrão clássico: informação secundária, não usada na decisão">
+                            p clássico (não usado na decisão)
                           </th>
                         </tr>
                       </thead>
@@ -649,17 +653,17 @@ export default function EXplainEnadePage() {
                           <tr key={row.variavel} className="border-t border-border">
                             <td className="py-2 pr-4 font-medium text-ink">{labelFor(row.variavel)}</td>
                             <td className="py-2 pr-4">{formatCoef(row.coeficiente)}</td>
-                            <td className="py-2 pr-4">{formatP(row.p_valor)}</td>
-                            <td className="py-2 pr-4">{row.erro_padrao_robusto?.toFixed(3).replace('.', ',') ?? '—'}</td>
                             <td className="py-2 pr-4">{formatP(row.p_valor_robusto)}</td>
-                            <td className="py-2 pr-4 text-ink-muted">[{row.ic_inf_95.toFixed(2)} ; {row.ic_sup_95.toFixed(2)}]</td>
-                            <td className="py-2">
-                              {row.p_valor < 0.05 ? (
+                            <td className="py-2 pr-4 text-ink-muted">[{row.ic_inf_95_robusto.toFixed(2)} ; {row.ic_sup_95_robusto.toFixed(2)}]</td>
+                            <td className="py-2 pr-4">
+                              {row.p_valor_robusto < 0.05 ? (
                                 <span className="inline-flex items-center gap-1 text-success"><CheckCircle2 className="size-3.5" /> Sim</span>
                               ) : (
                                 <span className="inline-flex items-center gap-1 text-ink-muted"><XCircle className="size-3.5" /> Não</span>
                               )}
                             </td>
+                            <td className="py-2 pr-4 text-ink-muted">{row.erro_padrao_robusto?.toFixed(3).replace('.', ',') ?? '—'}</td>
+                            <td className="py-2 text-ink-muted">{formatP(row.p_valor)}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -674,8 +678,9 @@ export default function EXplainEnadePage() {
                   </h3>
                   <p className="mt-1 text-small text-ink-muted">
                     O mesmo modelo como WLS (principal, peso = alunos presentes) e como OLS sem pesos, cada um com
-                    erro-padrão clássico e robusto ({resultado.cov_type}). Linhas em amarelo mudam de sinal ou de
-                    significância (p &lt; 0,05) conforme o ajuste.
+                    erro-padrão clássico e robusto ({resultado.cov_type}). Linhas em amarelo mudam de sinal, de
+                    significância (p &lt; 0,05) ou de magnitude (diferença relativa &gt; 25%) conforme o ajuste. WLS e OLS não
+                    formam um intervalo: os dois ajustes são reportados lado a lado.
                   </p>
                   <div className="mt-3 overflow-x-auto">
                     <table className="w-full text-left text-table-num">
@@ -688,6 +693,7 @@ export default function EXplainEnadePage() {
                           <th className="pb-2 pr-4 font-medium">β OLS</th>
                           <th className="pb-2 pr-4 font-medium">p OLS</th>
                           <th className="pb-2 pr-4 font-medium">p OLS {resultado.cov_type}</th>
+                          <th className="pb-2 pr-4 font-medium" title="|β WLS − β OLS| / maior dos dois, em módulo">Dif. rel.</th>
                           <th className="pb-2 font-medium">Diverge?</th>
                         </tr>
                       </thead>
@@ -695,7 +701,7 @@ export default function EXplainEnadePage() {
                         {resultado.comparison_table
                           .filter((row) => row.variavel !== 'Intercept')
                           .map((row) => {
-                            const diverge = row.sinal_diverge || row.signif_diverge
+                            const diverge = row.sinal_diverge || row.signif_diverge || row.magnitude_diverge
                             return (
                               <tr
                                 key={row.variavel}
@@ -708,11 +714,12 @@ export default function EXplainEnadePage() {
                                 <td className="py-2 pr-4">{formatCoef(row.coef_ols)}</td>
                                 <td className="py-2 pr-4">{formatP(row.p_ols)}</td>
                                 <td className="py-2 pr-4">{formatP(row.p_ols_robust)}</td>
+                                <td className="py-2 pr-4">{Math.round(row.dif_rel * 100)}%</td>
                                 <td className="py-2">
                                   {diverge ? (
                                     <span className="inline-flex items-center gap-1 text-ink">
                                       <AlertTriangle className="size-3.5 text-warning" />
-                                      {[row.sinal_diverge && 'sinal', row.signif_diverge && 'significância']
+                                      {[row.sinal_diverge && 'sinal', row.signif_diverge && 'significância', row.magnitude_diverge && 'magnitude']
                                         .filter(Boolean)
                                         .join(' e ')}
                                     </span>
@@ -897,7 +904,12 @@ export default function EXplainEnadePage() {
                   <summary className="cursor-pointer text-h3 text-ink">Reprodutibilidade desta execução</summary>
                   <dl className="mt-3 grid grid-cols-[180px_minmax(0,1fr)] gap-x-4 gap-y-2 text-ink">
                     <dt className="font-medium text-ink">Base (SHA-256)</dt>
-                    <dd className="break-all font-mono text-caption">{resultado.reprodutibilidade.hash_base_sha256}</dd>
+                    <dd className="break-all font-mono text-caption">
+                      {resultado.reprodutibilidade.hash_base_sha256}
+                      {resultado.reprodutibilidade.hash_versao_algoritmo && (
+                        <span className="ml-2 text-ink-muted">(algoritmo v{resultado.reprodutibilidade.hash_versao_algoritmo})</span>
+                      )}
+                    </dd>
                     <dt className="font-medium text-ink">Funil de cursos</dt>
                     <dd>
                       {[
