@@ -9,6 +9,7 @@
 // Segunda exceção (15/12/2026, alinhamento ao artigo do TCC, também não é migração visual): médias dos resumos simples por
 // curso-ano, com o n de cursos com nota; relatório exportado sem "tendência" entre edições; nomes dos grupos 40 e 4004;
 // "Sobre" e "Comparativo" com os textos do artigo. O que o artigo fixa está em tests/enade-time/alinhamento-artigo.test.tsx.
+// Na mesma data, o teste dos filtros passou a esperar a lista de UFs da região: antes, o resultado dependia do tempo.
 //
 // O cabeçalho é conferido item a item (a logo é a única parte que o plano permite trocar). Os gráficos do Recharts
 // viram <div> com as props em JSON, sem as de cor e fonte, que podem mudar.
@@ -298,6 +299,8 @@ describe('ENADE-Time: caracterização', () => {
       const aposCancelar = selects().map((x) => x.value)
       // todos na última opção + código de IES, depois Aplicar
       for (const select of selects()) {
+        // trocar a região busca as UFs de novo; sem esperar a lista, a "última opção" era às vezes só "Todas"
+        await waitFor(() => expect(select.options.length).toBeGreaterThan(1))
         fireEvent.change(select, { target: { value: select.options[select.options.length - 1].value } })
         await act(async () => {})
       }

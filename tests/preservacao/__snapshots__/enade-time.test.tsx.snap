@@ -697,7 +697,7 @@ exports[`ENADE-Time: caracterização > enade anual: filtros na última opção 
 {
   "aplicado": [
     [
-      "/enade-time/enade/anual?nu_ano=2021&co_regiao=2&co_ies=1234&co_grupo=4004&co_modalidade=1&co_categad=7&co_orgacad=10028",
+      "/enade-time/enade/anual?nu_ano=2021&co_regiao=2&co_uf=28&co_ies=1234&co_grupo=4004&co_modalidade=1&co_categad=7&co_orgacad=10028",
       {
         "scroll": false,
       },
@@ -1613,7 +1613,7 @@ exports[`ENADE-Time: caracterização > enade ies: filtros na última opção + 
 {
   "aplicado": [
     [
-      "/enade-time/enade/ies?nu_ano=2021&co_regiao=2&co_ies=1234&co_grupo=4004&co_modalidade=1&co_categad=7&co_orgacad=10028",
+      "/enade-time/enade/ies?nu_ano=2021&co_regiao=2&co_uf=28&co_ies=1234&co_grupo=4004&co_modalidade=1&co_categad=7&co_orgacad=10028",
       {
         "scroll": false,
       },
@@ -2121,7 +2121,7 @@ exports[`ENADE-Time: caracterização > enade regional: filtros na última opç�
 {
   "aplicado": [
     [
-      "/enade-time/enade/regional?nu_ano=2021&co_regiao=2&co_ies=1234&co_grupo=4004&co_modalidade=1&co_categad=7&co_orgacad=10028",
+      "/enade-time/enade/regional?nu_ano=2021&co_regiao=2&co_uf=28&co_ies=1234&co_grupo=4004&co_modalidade=1&co_categad=7&co_orgacad=10028",
       {
         "scroll": false,
       },
@@ -2659,7 +2659,7 @@ exports[`ENADE-Time: caracterização > enade registros: filtros na última opç
 {
   "aplicado": [
     [
-      "/enade-time/enade/registros?nu_ano=2021&co_regiao=2&co_ies=1234&co_grupo=4004&co_modalidade=1&co_categad=7&co_orgacad=10028",
+      "/enade-time/enade/registros?nu_ano=2021&co_regiao=2&co_uf=28&co_ies=1234&co_grupo=4004&co_modalidade=1&co_categad=7&co_orgacad=10028",
       {
         "scroll": false,
       },
@@ -3147,7 +3147,7 @@ exports[`ENADE-Time: caracterização > enade uf: filtros na última opção + A
 {
   "aplicado": [
     [
-      "/enade-time/enade/uf?nu_ano=2021&co_regiao=2&co_ies=1234&co_grupo=4004&co_modalidade=1&co_categad=7&co_orgacad=10028",
+      "/enade-time/enade/uf?nu_ano=2021&co_regiao=2&co_uf=28&co_ies=1234&co_grupo=4004&co_modalidade=1&co_categad=7&co_orgacad=10028",
       {
         "scroll": false,
       },
