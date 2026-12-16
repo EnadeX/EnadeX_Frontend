@@ -7,7 +7,7 @@ export default function EnadeTimeSobre() {
   return (
     <PageSection
       title="Sobre o projeto"
-      description="ENADE-Time Distribuído — Sistema Paralelo de Análise Longitudinal dos Microdados do ENADE. Projeto acadêmico de Sistemas Paralelos e Distribuídos."
+      description="ENADE-Time: consolidação histórica e análise de escalabilidade no processamento paralelo de microdados do ENADE. Trabalho de Conclusão de Curso em Engenharia de Software (CEULP/ULBRA), com o experimento iniciado na disciplina de Sistemas Paralelos e Distribuídos."
     >
       <Card>
         <CardHeader
@@ -16,21 +16,26 @@ export default function EnadeTimeSobre() {
         />
         <ul className="list-disc space-y-1 pl-5 text-small text-ink-muted">
           <li>
-            <strong className="font-medium">Cursos:</strong> Computação (CO_GRUPO ∈ {'{40, 4004}'}). São dois códigos para o{' '}
-            <em>mesmo</em> curso: o INEP usou 40 nas edições de 2005 e 2008 e passou a 4004 a partir
-            de 2011.
+            <strong className="font-medium">Cursos:</strong> Computação, CO_GRUPO 40 em 2005 e 2008 e 4004 a partir de
+            2011. Os dois códigos <em>não</em> cobrem os mesmos cursos: o 40 reúne toda a área, inclusive Sistemas de
+            Informação e Engenharia da Computação, e o 4004, só o bacharelado em Computação.
           </li>
           <li>
             <strong className="font-medium">Regiões:</strong> Norte e Nordeste (CO_REGIAO_CURSO ∈ {'{1, 2}'}).
           </li>
           <li>
-            <strong className="font-medium">Edições do ENADE:</strong> 2005, 2008, 2011, 2014, 2017, 2021 (ciclos trienais;
-            2021 é reaplicação pós-pandemia).
+            <strong className="font-medium">Edições do ENADE:</strong> 2005, 2008, 2011, 2014, 2017 e 2021 (ciclos trienais;
+            a aplicação prevista para 2020 foi adiada para 2021).
           </li>
           <li>
             <strong className="font-medium">Total processado:</strong> 24.967 inscrições consolidadas na tabela fato —{' '}
-            <strong className="font-medium">582 cursos-ano</strong>, que é a unidade analítica (as linhas replicadas
-            funcionam como peso por matrícula nas médias).
+            <strong className="font-medium">582 cursos-ano</strong>, que é a unidade analítica: nas médias, cada curso conta
+            uma vez por edição, seja qual for o número de inscritos.
+          </li>
+          <li>
+            <strong className="font-medium">Cautela:</strong> as edições não são diretamente comparáveis entre si. A prova
+            muda de uma para outra, e em 2005 e 2008 a base (v1.1) mistura ingressantes e concluintes, o que
+            rebaixa as médias dessas edições.
           </li>
         </ul>
       </Card>
@@ -98,7 +103,7 @@ export default function EnadeTimeSobre() {
           Uma <strong className="font-medium">campanha</strong> tem várias suítes; cada suíte roda um sequencial e, em
           seguida, as configurações paralelas (2, 3, 4 e 6 workers, em duas ordens de submissão).
           Cada paralela é comparada com o sequencial da <em>própria</em> suíte — definição única, em
-          SQL (<code>v_benchmark_metricas</code>); o dashboard mostra a mediana por configuração com
+          SQL (<code>v_enade_time_benchmark_metricas</code>); o dashboard mostra a mediana por configuração com
           mínimo e máximo entre suítes. As métricas são:
         </p>
         <dl className="mt-3 grid grid-cols-1 gap-3 text-small sm:grid-cols-2">
@@ -120,8 +125,8 @@ export default function EnadeTimeSobre() {
             <dt className="font-medium text-ink">Condições declaradas</dt>
             <dd className="text-ink-muted">
               Máquina com núcleos físicos e lógicos registrados, passada de aquecimento descartada
-              (cache quente declarado), CPU ociosa medida antes de começar, CPU média e bytes lidos
-              do disco por execução; sempre fora do OneDrive.
+              (cache quente declarado), carga de fundo da CPU medida antes de começar, CPU média e bytes
+              lidos do disco por execução; sempre fora do OneDrive.
             </dd>
           </div>
         </dl>
@@ -149,10 +154,14 @@ export default function EnadeTimeSobre() {
             serviço opcional no docker-compose.
           </li>
           <li>
-            <strong className="font-medium">Fase 6 (atual):</strong> Benchmark v2 — correção do baseline do comparativo
+            <strong className="font-medium">Fase 6 (concluída):</strong> Benchmark v2 — correção do baseline do comparativo
             (pareamento por suíte), ordem de submissão como variável, campanha oficial com
             repetições e instrumentação — e migração para o ecossistema EnadeX (
-            <code>enade_time/</code>).
+            <code>enade_time/</code>), em produção em <code>enadex.org</code> desde 05/11/2026.
+          </li>
+          <li>
+            <strong className="font-medium">Próximo passo (proposto, não implementado):</strong> versão v1.2 da base, só com
+            concluintes em 2005 e 2008.
           </li>
         </ul>
         <div className="mt-3 flex items-center gap-2 text-caption text-ink-muted">

@@ -70,26 +70,26 @@ exports[`ENADE-Time: caracterização > banco indisponível (503): status e erro
       "type": "button",
     },
   ],
-  "texto": "Home/Subprojetos/ENADE-TimeENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEVisão geralIndicadores principais do projeto: cobertura dos microdados ENADE (Norte e Nordeste, Computação) e resultados do experimento de processamento paralelo.Microdados ENADETotal de registros—inscrições (582 cursos-ano)Anos analisados—edições ENADE2005 a 2021Regiões cobertas2Norte + NordesteUFs cobertas16estadosProcessamento paralelo (SPD)Tempo sequencial (baseline)48,00 smediana de 5 suítesMelhor speedup4,5280×8 workers · LPT · mediana de 5 suítesMelhor eficiência95,60%2 workers · LPT · mediana de 5 suítesThroughput máximo2.355,40linhas/s8 workers · LPT · mediana de 5 suítesMelhor configuração da campanha oficial: 8 workers · LPTNa campanha oficial carregada no banco, a configuração com 8 workers obteve o melhor desempenho: speedup mediano de 4,5280× e eficiência de 56,60% (5 suítes, cada paralela pareada com o sequencial da própria suíte). A melhor configuração depende da máquina (núcleos físicos, cache, ordem de submissão). Consulte Benchmark · Comparativo para ver os resultados carregados no banco.Status dos dados carregadosCarregamento direto da API, por edição do ENADE.Erro ao carregar dadosBanco do ENADE-Time indisponívelTentar novamenteSubprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
+  "texto": "Home/Subprojetos/ENADE-TimeENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEVisão geralIndicadores principais do projeto: cobertura dos microdados ENADE (Norte e Nordeste, Computação) e resultados do experimento de processamento paralelo.Microdados ENADETotal de registros—inscrições (582 cursos-ano)Anos analisados—edições ENADE2005 a 2021Regiões cobertas2Norte + NordesteUFs cobertas16estadosProcessamento paralelo (SPD)Tempo sequencial (baseline)48,00 smediana de 5 suítesMelhor speedup4,5280×8 workers · LPT · mediana de 5 suítesMelhor eficiência95,60%2 workers · LPT · mediana de 5 suítesThroughput máximo2.355,40linhas/s8 workers · LPT · mediana de 5 suítesMelhor configuração da campanha oficial: 8 workers · LPTNa campanha oficial carregada no banco, a configuração com 8 workers obteve o melhor desempenho: speedup mediano de 4,5280× e eficiência de 56,60% (5 suítes, cada paralela pareada com o sequencial da própria suíte). A melhor configuração depende da máquina (núcleos físicos, cache, ordem de submissão). Consulte Benchmark · Comparativo para ver os resultados carregados no banco.Status dos dados carregadosDireto da API, por edição do ENADE: inscrições e média da Nota Geral (NT GER) entre os cursos.Erro ao carregar dadosBanco do ENADE-Time indisponívelTentar novamenteSubprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
 }
 `;
 
 exports[`ENADE-Time: caracterização > comparar: exportação em CSV e Markdown gera os mesmos arquivos 1`] = `
 [
   {
-    "conteudo": "ano;grupo;media_nt_ger;n_registros;n_cursos
-2005;Norte;33.864061740041926;5748;112
-2008;Norte;31.9458254805492;8740;165
-2011;Norte;33.50855547861507;2463;81
-2014;Norte;44.19037479026846;2388;68
-2017;Norte;42.31016759665205;2537;74
-2021;Norte;37.03314718191022;3091;82
-2005;Nordeste;33.864061740041926;5748;112
-2008;Nordeste;31.9458254805492;8740;165
-2011;Nordeste;33.50855547861507;2463;81
-2014;Nordeste;44.19037479026846;2388;68
-2017;Nordeste;42.31016759665205;2537;74
-2021;Nordeste;37.03314718191022;3091;82
+    "conteudo": "ano;grupo;media_nt_ger;n_registros;n_cursos;n_cursos_com_nota
+2005;Norte;33.113575454545455;5748;112;110
+2008;Norte;31.477064242424216;8740;165;165
+2011;Norte;32.484998734177225;2463;81;79
+2014;Norte;43.59233787878787;2388;68;66
+2017;Norte;40.9737125;2537;74;72
+2021;Norte;36.19423947368419;3091;82;76
+2005;Nordeste;33.113575454545455;5748;112;110
+2008;Nordeste;31.477064242424216;8740;165;165
+2011;Nordeste;32.484998734177225;2463;81;79
+2014;Nordeste;43.59233787878787;2388;68;66
+2017;Nordeste;40.9737125;2537;74;72
+2021;Nordeste;36.19423947368419;3091;82;76
 ",
     "nome": "enade_comparacao_<data>.csv",
     "tipo": "text/csv;charset=utf-8",
@@ -105,19 +105,20 @@ exports[`ENADE-Time: caracterização > comparar: exportação em CSV e Markdown
 
 ## Série por ano e grupo
 
-| Ano | Norte (GER) | cursos (Norte) | inscrições (Norte) | Nordeste (GER) | cursos (Nordeste) | inscrições (Nordeste) |
-|----:|---:|---:|---:|---:|---:|---:|
-| 2005 | 33,86 | 112 | 5748 | 33,86 | 112 | 5748 |
-| 2008 | 31,95 | 165 | 8740 | 31,95 | 165 | 8740 |
-| 2011 | 33,51 | 81 | 2463 | 33,51 | 81 | 2463 |
-| 2014 | 44,19 | 68 | 2388 | 44,19 | 68 | 2388 |
-| 2017 | 42,31 | 74 | 2537 | 42,31 | 74 | 2537 |
-| 2021 | 37,03 | 82 | 3091 | 37,03 | 82 | 3091 |
+| Ano | Norte (GER) | cursos com nota (Norte) | inscrições (Norte) | Nordeste (GER) | cursos com nota (Nordeste) | inscrições (Nordeste) | Δ (A − B) |
+|----:|---:|---:|---:|---:|---:|---:|---:|
+| 2005 | 33,11 | 110 | 5748 | 33,11 | 110 | 5748 | 0,00 |
+| 2008 | 31,48 | 165 | 8740 | 31,48 | 165 | 8740 | 0,00 |
+| 2011 | 32,48 | 79 | 2463 | 32,48 | 79 | 2463 | 0,00 |
+| 2014 | 43,59 | 66 | 2388 | 43,59 | 66 | 2388 | 0,00 |
+| 2017 | 40,97 | 72 | 2537 | 40,97 | 72 | 2537 | 0,00 |
+| 2021 | 36,19 | 76 | 3091 | 36,19 | 76 | 3091 | 0,00 |
 
-## Interpretação automática
+## Leitura automática
 
-- **Norte**: de 2005 (33,86) a 2021 (37,03), variação de +3,17 pontos — tendência de **alta**.
-- **Nordeste**: de 2005 (33,86) a 2021 (37,03), variação de +3,17 pontos — tendência de **alta**.
+- Nas 6 edições com nota nos dois grupos, **Norte** teve a maior média em 0 e **Nordeste**, em 0. A diferença foi de 0,00 pontos.
+- As edições não são diretamente comparáveis entre si: a prova muda de uma para outra, e 2005 e 2008 reúnem
+  ingressantes e toda a área de Computação. A série descreve cada edição e não mede evolução de desempenho.
 
 ## Alertas de amostra reduzida
 
@@ -125,8 +126,8 @@ exports[`ENADE-Time: caracterização > comparar: exportação em CSV e Markdown
 
 ---
 *Relatório automático gerado pelo dashboard ENADE-Time. Métrica: média da
-Nota Geral (NT GER) por ano e grupo. A unidade de análise é o curso (n = cursos distintos
-do grupo no ano); as inscrições entram como peso nas médias.*
+Nota Geral (NT GER) por ano e grupo, simples entre os cursos-ano do grupo com nota válida
+(uma observação por curso-ano, sem ponderar pelo número de inscritos).*
 ",
     "nome": "enade_relatorio_longitudinal_<data>.md",
     "tipo": "text/markdown;charset=utf-8",
@@ -388,11 +389,11 @@ exports[`ENADE-Time: caracterização > enade anual filtrado: texto, cabeçalho,
         ],
         [
           "40",
-          "40 — Ciência da Computação (código 2005–2008)",
+          "40 — Computação, área inteira (2005 e 2008)",
         ],
         [
           "4004",
-          "4004 — Ciência da Computação (código 2011+)",
+          "4004 — Computação, bacharelado (2011 em diante)",
         ],
       ],
       "rotulo": "Grupo (curso)",
@@ -549,10 +550,11 @@ exports[`ENADE-Time: caracterização > enade anual filtrado: texto, cabeçalho,
       "props": {
         "data": [
           {
-            "desvio_padrao": 7.966009816817547,
-            "media_geral": 55.38226575821104,
-            "media_geral_ce": 26.69675814116003,
-            "media_geral_ger": 33.864061740041926,
+            "cursos_ano_com_nota": 110,
+            "desvio_padrao": 8.726576528774876,
+            "media_geral": 54.84751363636364,
+            "media_geral_ce": 25.871920909090914,
+            "media_geral_ger": 33.113575454545455,
             "media_max": 70.6077,
             "media_min": 4.0556,
             "nu_ano": 2005,
@@ -560,10 +562,11 @@ exports[`ENADE-Time: caracterização > enade anual filtrado: texto, cabeçalho,
             "total_registros": 5748,
           },
           {
-            "desvio_padrao": 6.383061187374759,
-            "media_geral": 47.95401546910755,
-            "media_geral_ce": 26.60406090389016,
-            "media_geral_ger": 31.9458254805492,
+            "cursos_ano_com_nota": 165,
+            "desvio_padrao": 6.930168219455407,
+            "media_geral": 47.52758121212121,
+            "media_geral_ce": 26.120956363636363,
+            "media_geral_ger": 31.477064242424216,
             "media_max": 64.4286,
             "media_min": 11.1944,
             "nu_ano": 2008,
@@ -571,10 +574,11 @@ exports[`ENADE-Time: caracterização > enade anual filtrado: texto, cabeçalho,
             "total_registros": 8740,
           },
           {
-            "desvio_padrao": 5.226720328252792,
-            "media_geral": 50.685884602851324,
-            "media_geral_ce": 27.76494969450102,
-            "media_geral_ger": 33.50855547861507,
+            "cursos_ano_com_nota": 79,
+            "desvio_padrao": 6.259851681567151,
+            "media_geral": 51.704569620253146,
+            "media_geral_ce": 26.060636708860766,
+            "media_geral_ger": 32.484998734177225,
             "media_max": 64.2,
             "media_min": 35.5833,
             "nu_ano": 2011,
@@ -582,10 +586,11 @@ exports[`ENADE-Time: caracterização > enade anual filtrado: texto, cabeçalho,
             "total_registros": 2463,
           },
           {
-            "desvio_padrao": 6.030544973597459,
-            "media_geral": 59.60944979026846,
-            "media_geral_ce": 39.03304848993289,
-            "media_geral_ger": 44.19037479026846,
+            "cursos_ano_com_nota": 66,
+            "desvio_padrao": 6.898261905351605,
+            "media_geral": 60.074545454545444,
+            "media_geral_ce": 38.08219696969697,
+            "media_geral_ger": 43.59233787878787,
             "media_max": 79.2,
             "media_min": 40.613,
             "nu_ano": 2014,
@@ -593,10 +598,11 @@ exports[`ENADE-Time: caracterização > enade anual filtrado: texto, cabeçalho,
             "total_registros": 2388,
           },
           {
-            "desvio_padrao": 6.042533535963046,
-            "media_geral": 53.32636660023914,
-            "media_geral_ce": 38.62254934236748,
-            "media_geral_ger": 42.31016759665205,
+            "cursos_ano_com_nota": 72,
+            "desvio_padrao": 6.829528555455987,
+            "media_geral": 53.484225,
+            "media_geral_ce": 36.788374999999995,
+            "media_geral_ger": 40.9737125,
             "media_max": 67.3304,
             "media_min": 35.9429,
             "nu_ano": 2017,
@@ -604,10 +610,11 @@ exports[`ENADE-Time: caracterização > enade anual filtrado: texto, cabeçalho,
             "total_registros": 2537,
           },
           {
-            "desvio_padrao": 5.804933376065715,
-            "media_geral": 38.16675646304421,
-            "media_geral_ce": 36.6384428957138,
-            "media_geral_ger": 37.03314718191022,
+            "cursos_ano_com_nota": 76,
+            "desvio_padrao": 6.4084968081178095,
+            "media_geral": 38.212518421052614,
+            "media_geral_ce": 35.50506973684212,
+            "media_geral_ger": 36.19423947368419,
             "media_max": 54.3,
             "media_min": 24.3833,
             "nu_ano": 2021,
@@ -682,7 +689,7 @@ exports[`ENADE-Time: caracterização > enade anual filtrado: texto, cabeçalho,
     "/enade-time/enade/comparar?nu_ano=2017&co_regiao=2&co_modalidade=1",
     "/enade-time/enade/registros?nu_ano=2017&co_regiao=2&co_modalidade=1",
   ],
-  "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosFiltrosLimparAnoTodos200520082011201420172021RegiãoTodasNorteNordesteUFTodasAC — AcreAM — AmazonasAP — AmapáPA — ParáRO — RondôniaRR — RoraimaTO — TocantinsAL — AlagoasBA — BahiaCE — CearáMA — MaranhãoPB — ParaíbaPE — PernambucoPI — PiauíRN — Rio Grande do NorteSE — SergipeGrupo (curso)Todos40 — Ciência da Computação (código 2005–2008)4004 — Ciência da Computação (código 2011+)ModalidadeTodasEADPresencialCategoria Adm.TodasPública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialOrg. AcadêmicaTodasUniversidadeCentro UniversitárioFaculdadeIF e CEFETCentro de Educação TecnológicaFaculdade IntegradaCód. IESCancelarAplicarRegistros (filtro)24.967Cursos (curso-ano)582Edições no recorte6Desvio-padrão entre cursos (NT GER)Por ediçãoValores por edição: veja a tabela abaixo.Média Nota Geral (NT GER) por anoVariação longitudinal das médias da Nota Geral (NT GER) ao longo das edições.A linha usa a média por inscrição (cada curso pesa pelo número de inscritos); a tabela abaixo usa a média simples entre cursos.Estatística descritiva por edição (unidade curso-ano)NotaNT GERNT FGNT CEEstatística descritiva por edição (unidade curso-ano): NT GER. Uma linha por edição do ENADE.AnoCursosMédiaDPVariânciaCV (%)MínQ1MedianaQ3Máx200511033,116,9348,0820,90,9929,0933,0337,8749,25200816531,485,2627,6916,77,5928,2331,7834,4450,7220117932,487,0449,6321,721,4226,6031,7237,3451,4620146643,598,8478,1720,327,8837,1740,7550,4862,7420177240,977,4655,6918,226,2635,8340,9846,6557,5020217636,197,5456,8820,824,5331,0034,7840,9554,97Medidas calculadas sobre as médias de curso (uma observação por curso-ano). As edições não são diretamente comparáveis; 2005 e 2008 incluem ingressantes. Cursos = curso-ano com a nota válida; 14 curso-ano do recorte não têm a nota.Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
+  "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosFiltrosLimparAnoTodos200520082011201420172021RegiãoTodasNorteNordesteUFTodasAC — AcreAM — AmazonasAP — AmapáPA — ParáRO — RondôniaRR — RoraimaTO — TocantinsAL — AlagoasBA — BahiaCE — CearáMA — MaranhãoPB — ParaíbaPE — PernambucoPI — PiauíRN — Rio Grande do NorteSE — SergipeGrupo (curso)Todos40 — Computação, área inteira (2005 e 2008)4004 — Computação, bacharelado (2011 em diante)ModalidadeTodasEADPresencialCategoria Adm.TodasPública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialOrg. AcadêmicaTodasUniversidadeCentro UniversitárioFaculdadeIF e CEFETCentro de Educação TecnológicaFaculdade IntegradaCód. IESCancelarAplicarRegistros (filtro)24.967Cursos (curso-ano)582Edições no recorte6Desvio-padrão entre cursos (NT GER)Por ediçãoValores por edição: veja a tabela abaixo.Média Nota Geral (NT GER) por anoMédia da Nota Geral (NT GER) entre os cursos de cada edição.A linha usa a média simples entre os cursos, a mesma da tabela abaixo. Ela não mede evolução de desempenho: a prova muda a cada edição, e 2005 e 2008 reúnem ingressantes e toda a área de Computação.Estatística descritiva por edição (unidade curso-ano)NotaNT GERNT FGNT CEEstatística descritiva por edição (unidade curso-ano): NT GER. Uma linha por edição do ENADE.AnoCursosMédiaDPVariânciaCV (%)MínQ1MedianaQ3Máx200511033,116,9348,0820,90,9929,0933,0337,8749,25200816531,485,2627,6916,77,5928,2331,7834,4450,7220117932,487,0449,6321,721,4226,6031,7237,3451,4620146643,598,8478,1720,327,8837,1740,7550,4862,7420177240,977,4655,6918,226,2635,8340,9846,6557,5020217636,197,5456,8820,824,5331,0034,7840,9554,97Medidas calculadas sobre as médias de curso (uma observação por curso-ano). As edições não são diretamente comparáveis; 2005 e 2008 incluem ingressantes. Cursos = curso-ano com a nota válida; 14 curso-ano do recorte não têm a nota.Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
 }
 `;
 
@@ -690,7 +697,7 @@ exports[`ENADE-Time: caracterização > enade anual: filtros na última opção 
 {
   "aplicado": [
     [
-      "/enade-time/enade/anual?nu_ano=2021&co_regiao=2&co_ies=1234&co_grupo=4004&co_modalidade=1&co_categad=7&co_orgacad=10028",
+      "/enade-time/enade/anual?nu_ano=2021&co_regiao=2&co_uf=28&co_ies=1234&co_grupo=4004&co_modalidade=1&co_categad=7&co_orgacad=10028",
       {
         "scroll": false,
       },
@@ -964,11 +971,11 @@ exports[`ENADE-Time: caracterização > enade anual: texto, cabeçalho, campos, 
         ],
         [
           "40",
-          "40 — Ciência da Computação (código 2005–2008)",
+          "40 — Computação, área inteira (2005 e 2008)",
         ],
         [
           "4004",
-          "4004 — Ciência da Computação (código 2011+)",
+          "4004 — Computação, bacharelado (2011 em diante)",
         ],
       ],
       "rotulo": "Grupo (curso)",
@@ -1125,10 +1132,11 @@ exports[`ENADE-Time: caracterização > enade anual: texto, cabeçalho, campos, 
       "props": {
         "data": [
           {
-            "desvio_padrao": 7.966009816817547,
-            "media_geral": 55.38226575821104,
-            "media_geral_ce": 26.69675814116003,
-            "media_geral_ger": 33.864061740041926,
+            "cursos_ano_com_nota": 110,
+            "desvio_padrao": 8.726576528774876,
+            "media_geral": 54.84751363636364,
+            "media_geral_ce": 25.871920909090914,
+            "media_geral_ger": 33.113575454545455,
             "media_max": 70.6077,
             "media_min": 4.0556,
             "nu_ano": 2005,
@@ -1136,10 +1144,11 @@ exports[`ENADE-Time: caracterização > enade anual: texto, cabeçalho, campos, 
             "total_registros": 5748,
           },
           {
-            "desvio_padrao": 6.383061187374759,
-            "media_geral": 47.95401546910755,
-            "media_geral_ce": 26.60406090389016,
-            "media_geral_ger": 31.9458254805492,
+            "cursos_ano_com_nota": 165,
+            "desvio_padrao": 6.930168219455407,
+            "media_geral": 47.52758121212121,
+            "media_geral_ce": 26.120956363636363,
+            "media_geral_ger": 31.477064242424216,
             "media_max": 64.4286,
             "media_min": 11.1944,
             "nu_ano": 2008,
@@ -1147,10 +1156,11 @@ exports[`ENADE-Time: caracterização > enade anual: texto, cabeçalho, campos, 
             "total_registros": 8740,
           },
           {
-            "desvio_padrao": 5.226720328252792,
-            "media_geral": 50.685884602851324,
-            "media_geral_ce": 27.76494969450102,
-            "media_geral_ger": 33.50855547861507,
+            "cursos_ano_com_nota": 79,
+            "desvio_padrao": 6.259851681567151,
+            "media_geral": 51.704569620253146,
+            "media_geral_ce": 26.060636708860766,
+            "media_geral_ger": 32.484998734177225,
             "media_max": 64.2,
             "media_min": 35.5833,
             "nu_ano": 2011,
@@ -1158,10 +1168,11 @@ exports[`ENADE-Time: caracterização > enade anual: texto, cabeçalho, campos, 
             "total_registros": 2463,
           },
           {
-            "desvio_padrao": 6.030544973597459,
-            "media_geral": 59.60944979026846,
-            "media_geral_ce": 39.03304848993289,
-            "media_geral_ger": 44.19037479026846,
+            "cursos_ano_com_nota": 66,
+            "desvio_padrao": 6.898261905351605,
+            "media_geral": 60.074545454545444,
+            "media_geral_ce": 38.08219696969697,
+            "media_geral_ger": 43.59233787878787,
             "media_max": 79.2,
             "media_min": 40.613,
             "nu_ano": 2014,
@@ -1169,10 +1180,11 @@ exports[`ENADE-Time: caracterização > enade anual: texto, cabeçalho, campos, 
             "total_registros": 2388,
           },
           {
-            "desvio_padrao": 6.042533535963046,
-            "media_geral": 53.32636660023914,
-            "media_geral_ce": 38.62254934236748,
-            "media_geral_ger": 42.31016759665205,
+            "cursos_ano_com_nota": 72,
+            "desvio_padrao": 6.829528555455987,
+            "media_geral": 53.484225,
+            "media_geral_ce": 36.788374999999995,
+            "media_geral_ger": 40.9737125,
             "media_max": 67.3304,
             "media_min": 35.9429,
             "nu_ano": 2017,
@@ -1180,10 +1192,11 @@ exports[`ENADE-Time: caracterização > enade anual: texto, cabeçalho, campos, 
             "total_registros": 2537,
           },
           {
-            "desvio_padrao": 5.804933376065715,
-            "media_geral": 38.16675646304421,
-            "media_geral_ce": 36.6384428957138,
-            "media_geral_ger": 37.03314718191022,
+            "cursos_ano_com_nota": 76,
+            "desvio_padrao": 6.4084968081178095,
+            "media_geral": 38.212518421052614,
+            "media_geral_ce": 35.50506973684212,
+            "media_geral_ger": 36.19423947368419,
             "media_max": 54.3,
             "media_min": 24.3833,
             "nu_ano": 2021,
@@ -1258,7 +1271,7 @@ exports[`ENADE-Time: caracterização > enade anual: texto, cabeçalho, campos, 
     "/enade-time/enade/comparar",
     "/enade-time/enade/registros",
   ],
-  "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosFiltrosAnoTodos200520082011201420172021RegiãoTodasNorteNordesteUFTodasAC — AcreAM — AmazonasAP — AmapáPA — ParáRO — RondôniaRR — RoraimaTO — TocantinsAL — AlagoasBA — BahiaCE — CearáMA — MaranhãoPB — ParaíbaPE — PernambucoPI — PiauíRN — Rio Grande do NorteSE — SergipeGrupo (curso)Todos40 — Ciência da Computação (código 2005–2008)4004 — Ciência da Computação (código 2011+)ModalidadeTodasEADPresencialCategoria Adm.TodasPública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialOrg. AcadêmicaTodasUniversidadeCentro UniversitárioFaculdadeIF e CEFETCentro de Educação TecnológicaFaculdade IntegradaCód. IESCancelarAplicarRegistros (filtro)24.967Cursos (curso-ano)582Edições no recorte6Desvio-padrão entre cursos (NT GER)Por ediçãoValores por edição: veja a tabela abaixo.Média Nota Geral (NT GER) por anoVariação longitudinal das médias da Nota Geral (NT GER) ao longo das edições.A linha usa a média por inscrição (cada curso pesa pelo número de inscritos); a tabela abaixo usa a média simples entre cursos.Estatística descritiva por edição (unidade curso-ano)NotaNT GERNT FGNT CEEstatística descritiva por edição (unidade curso-ano): NT GER. Uma linha por edição do ENADE.AnoCursosMédiaDPVariânciaCV (%)MínQ1MedianaQ3Máx200511033,116,9348,0820,90,9929,0933,0337,8749,25200816531,485,2627,6916,77,5928,2331,7834,4450,7220117932,487,0449,6321,721,4226,6031,7237,3451,4620146643,598,8478,1720,327,8837,1740,7550,4862,7420177240,977,4655,6918,226,2635,8340,9846,6557,5020217636,197,5456,8820,824,5331,0034,7840,9554,97Medidas calculadas sobre as médias de curso (uma observação por curso-ano). As edições não são diretamente comparáveis; 2005 e 2008 incluem ingressantes. Cursos = curso-ano com a nota válida; 14 curso-ano do recorte não têm a nota.Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
+  "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosFiltrosAnoTodos200520082011201420172021RegiãoTodasNorteNordesteUFTodasAC — AcreAM — AmazonasAP — AmapáPA — ParáRO — RondôniaRR — RoraimaTO — TocantinsAL — AlagoasBA — BahiaCE — CearáMA — MaranhãoPB — ParaíbaPE — PernambucoPI — PiauíRN — Rio Grande do NorteSE — SergipeGrupo (curso)Todos40 — Computação, área inteira (2005 e 2008)4004 — Computação, bacharelado (2011 em diante)ModalidadeTodasEADPresencialCategoria Adm.TodasPública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialOrg. AcadêmicaTodasUniversidadeCentro UniversitárioFaculdadeIF e CEFETCentro de Educação TecnológicaFaculdade IntegradaCód. IESCancelarAplicarRegistros (filtro)24.967Cursos (curso-ano)582Edições no recorte6Desvio-padrão entre cursos (NT GER)Por ediçãoValores por edição: veja a tabela abaixo.Média Nota Geral (NT GER) por anoMédia da Nota Geral (NT GER) entre os cursos de cada edição.A linha usa a média simples entre os cursos, a mesma da tabela abaixo. Ela não mede evolução de desempenho: a prova muda a cada edição, e 2005 e 2008 reúnem ingressantes e toda a área de Computação.Estatística descritiva por edição (unidade curso-ano)NotaNT GERNT FGNT CEEstatística descritiva por edição (unidade curso-ano): NT GER. Uma linha por edição do ENADE.AnoCursosMédiaDPVariânciaCV (%)MínQ1MedianaQ3Máx200511033,116,9348,0820,90,9929,0933,0337,8749,25200816531,485,2627,6916,77,5928,2331,7834,4450,7220117932,487,0449,6321,721,4226,6031,7237,3451,4620146643,598,8478,1720,327,8837,1740,7550,4862,7420177240,977,4655,6918,226,2635,8340,9846,6557,5020217636,197,5456,8820,824,5331,0034,7840,9554,97Medidas calculadas sobre as médias de curso (uma observação por curso-ano). As edições não são diretamente comparáveis; 2005 e 2008 incluem ingressantes. Cursos = curso-ano com a nota válida; 14 curso-ano do recorte não têm a nota.Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
 }
 `;
 
@@ -1280,7 +1293,7 @@ exports[`ENADE-Time: caracterização > enade comparar: seletores próprios da t
       ],
     },
     "rotulo": "Dimensão",
-    "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosComparação longitudinal entre dois gruposCompara a evolução da Média NT GER (Nota Geral) ao longo das edições do ENADE entre dois grupos. Padrão: Região — Norte × Nordeste.DimensãoRegiãoUFCategoria AdministrativaGrupo APública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialGrupo BPública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialExportar CSVExportar SVGExportar relatório (.md)Categoria Administrativa: Pública Federal × Pública EstadualMétrica: Média NT GER (Nota Geral) por ano.Série por ano e grupoAnoPública Federal — GERCursos · inscrições (Pública Federal)Pública Estadual — GERCursos · inscrições (Pública Estadual)Δ (A − B)200533,86112 · 5.74833,86112 · 5.7480,00200831,95165 · 8.74031,95165 · 8.7400,00201133,5181 · 2.46333,5181 · 2.4630,00201444,1968 · 2.38844,1968 · 2.3880,00201742,3174 · 2.53742,3174 · 2.5370,00202137,0382 · 3.09137,0382 · 3.0910,00Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
+    "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosComparação longitudinal entre dois gruposCompara a média da Nota Geral (NT GER) de dois grupos em cada edição do ENADE. Padrão: Região — Norte × Nordeste.DimensãoRegiãoUFCategoria AdministrativaGrupo APública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialGrupo BPública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialExportar CSVExportar SVGExportar relatório (.md)Categoria Administrativa: Pública Federal × Pública EstadualMétrica: Média NT GER (Nota Geral) por ano.Média simples entre os cursos de cada grupo. Compare os grupos dentro de cada edição: a prova muda de uma edição para outra, e 2005 e 2008 reúnem ingressantes e toda a área de Computação.Série por ano e grupoAnoPública Federal — GERCursos com nota · inscrições (Pública Federal)Pública Estadual — GERCursos com nota · inscrições (Pública Estadual)Δ (A − B)200533,11110 · 5.74833,11110 · 5.7480,00200831,48165 · 8.74031,48165 · 8.7400,00201132,4879 · 2.46332,4879 · 2.4630,00201443,5966 · 2.38843,5966 · 2.3880,00201740,9772 · 2.53740,9772 · 2.5370,00202136,1976 · 3.09136,1976 · 3.0910,00Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
     "valor": "co_categad",
   },
   {
@@ -1294,13 +1307,13 @@ exports[`ENADE-Time: caracterização > enade comparar: seletores próprios da t
       ],
     },
     "rotulo": "Grupo A",
-    "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosComparação longitudinal entre dois gruposCompara a evolução da Média NT GER (Nota Geral) ao longo das edições do ENADE entre dois grupos. Padrão: Região — Norte × Nordeste.DimensãoRegiãoUFCategoria AdministrativaGrupo APública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialGrupo BPública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialExportar CSVExportar SVGExportar relatório (.md)Categoria Administrativa: Especial × Pública EstadualMétrica: Média NT GER (Nota Geral) por ano.Série por ano e grupoAnoEspecial — GERCursos · inscrições (Especial)Pública Estadual — GERCursos · inscrições (Pública Estadual)Δ (A − B)200533,86112 · 5.74833,86112 · 5.7480,00200831,95165 · 8.74031,95165 · 8.7400,00201133,5181 · 2.46333,5181 · 2.4630,00201444,1968 · 2.38844,1968 · 2.3880,00201742,3174 · 2.53742,3174 · 2.5370,00202137,0382 · 3.09137,0382 · 3.0910,00Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
+    "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosComparação longitudinal entre dois gruposCompara a média da Nota Geral (NT GER) de dois grupos em cada edição do ENADE. Padrão: Região — Norte × Nordeste.DimensãoRegiãoUFCategoria AdministrativaGrupo APública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialGrupo BPública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialExportar CSVExportar SVGExportar relatório (.md)Categoria Administrativa: Especial × Pública EstadualMétrica: Média NT GER (Nota Geral) por ano.Média simples entre os cursos de cada grupo. Compare os grupos dentro de cada edição: a prova muda de uma edição para outra, e 2005 e 2008 reúnem ingressantes e toda a área de Computação.Série por ano e grupoAnoEspecial — GERCursos com nota · inscrições (Especial)Pública Estadual — GERCursos com nota · inscrições (Pública Estadual)Δ (A − B)200533,11110 · 5.74833,11110 · 5.7480,00200831,48165 · 8.74031,48165 · 8.7400,00201132,4879 · 2.46332,4879 · 2.4630,00201443,5966 · 2.38843,5966 · 2.3880,00201740,9772 · 2.53740,9772 · 2.5370,00202136,1976 · 3.09136,1976 · 3.0910,00Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
     "valor": "7",
   },
   {
     "api": {},
     "rotulo": "Grupo B",
-    "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosComparação longitudinal entre dois gruposCompara a evolução da Média NT GER (Nota Geral) ao longo das edições do ENADE entre dois grupos. Padrão: Região — Norte × Nordeste.DimensãoRegiãoUFCategoria AdministrativaGrupo APública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialGrupo BPública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialExportar CSVExportar SVGExportar relatório (.md)Categoria Administrativa: Pública Federal × Pública EstadualMétrica: Média NT GER (Nota Geral) por ano.Série por ano e grupoAnoPública Federal — GERCursos · inscrições (Pública Federal)Pública Estadual — GERCursos · inscrições (Pública Estadual)Δ (A − B)200533,86112 · 5.74833,86112 · 5.7480,00200831,95165 · 8.74031,95165 · 8.7400,00201133,5181 · 2.46333,5181 · 2.4630,00201444,1968 · 2.38844,1968 · 2.3880,00201742,3174 · 2.53742,3174 · 2.5370,00202137,0382 · 3.09137,0382 · 3.0910,00Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
+    "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosComparação longitudinal entre dois gruposCompara a média da Nota Geral (NT GER) de dois grupos em cada edição do ENADE. Padrão: Região — Norte × Nordeste.DimensãoRegiãoUFCategoria AdministrativaGrupo APública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialGrupo BPública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialExportar CSVExportar SVGExportar relatório (.md)Categoria Administrativa: Pública Federal × Pública EstadualMétrica: Média NT GER (Nota Geral) por ano.Média simples entre os cursos de cada grupo. Compare os grupos dentro de cada edição: a prova muda de uma edição para outra, e 2005 e 2008 reúnem ingressantes e toda a área de Computação.Série por ano e grupoAnoPública Federal — GERCursos com nota · inscrições (Pública Federal)Pública Estadual — GERCursos com nota · inscrições (Pública Estadual)Δ (A − B)200533,11110 · 5.74833,11110 · 5.7480,00200831,48165 · 8.74031,48165 · 8.7400,00201132,4879 · 2.46332,4879 · 2.4630,00201443,5966 · 2.38843,5966 · 2.3880,00201740,9772 · 2.53740,9772 · 2.5370,00202136,1976 · 3.09136,1976 · 3.0910,00Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
     "valor": "2",
   },
 ]
@@ -1481,33 +1494,33 @@ exports[`ENADE-Time: caracterização > enade comparar: texto, cabeçalho, campo
       "props": {
         "data": [
           {
-            "ger_a": 33.864061740041926,
-            "ger_b": 33.864061740041926,
+            "ger_a": 33.113575454545455,
+            "ger_b": 33.113575454545455,
             "nu_ano": 2005,
           },
           {
-            "ger_a": 31.9458254805492,
-            "ger_b": 31.9458254805492,
+            "ger_a": 31.477064242424216,
+            "ger_b": 31.477064242424216,
             "nu_ano": 2008,
           },
           {
-            "ger_a": 33.50855547861507,
-            "ger_b": 33.50855547861507,
+            "ger_a": 32.484998734177225,
+            "ger_b": 32.484998734177225,
             "nu_ano": 2011,
           },
           {
-            "ger_a": 44.19037479026846,
-            "ger_b": 44.19037479026846,
+            "ger_a": 43.59233787878787,
+            "ger_b": 43.59233787878787,
             "nu_ano": 2014,
           },
           {
-            "ger_a": 42.31016759665205,
-            "ger_b": 42.31016759665205,
+            "ger_a": 40.9737125,
+            "ger_b": 40.9737125,
             "nu_ano": 2017,
           },
           {
-            "ger_a": 37.03314718191022,
-            "ger_b": 37.03314718191022,
+            "ger_a": 36.19423947368419,
+            "ger_b": 36.19423947368419,
             "nu_ano": 2021,
           },
         ],
@@ -1592,7 +1605,7 @@ exports[`ENADE-Time: caracterização > enade comparar: texto, cabeçalho, campo
     "/enade-time/enade/comparar",
     "/enade-time/enade/registros",
   ],
-  "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosComparação longitudinal entre dois gruposCompara a evolução da Média NT GER (Nota Geral) ao longo das edições do ENADE entre dois grupos. Padrão: Região — Norte × Nordeste.DimensãoRegiãoUFCategoria AdministrativaGrupo ANorteNordesteGrupo BNorteNordesteExportar CSVExportar SVGExportar relatório (.md)Região: Norte × NordesteMétrica: Média NT GER (Nota Geral) por ano.Série por ano e grupoAnoNorte — GERCursos · inscrições (Norte)Nordeste — GERCursos · inscrições (Nordeste)Δ (A − B)200533,86112 · 5.74833,86112 · 5.7480,00200831,95165 · 8.74031,95165 · 8.7400,00201133,5181 · 2.46333,5181 · 2.4630,00201444,1968 · 2.38844,1968 · 2.3880,00201742,3174 · 2.53742,3174 · 2.5370,00202137,0382 · 3.09137,0382 · 3.0910,00Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
+  "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosComparação longitudinal entre dois gruposCompara a média da Nota Geral (NT GER) de dois grupos em cada edição do ENADE. Padrão: Região — Norte × Nordeste.DimensãoRegiãoUFCategoria AdministrativaGrupo ANorteNordesteGrupo BNorteNordesteExportar CSVExportar SVGExportar relatório (.md)Região: Norte × NordesteMétrica: Média NT GER (Nota Geral) por ano.Média simples entre os cursos de cada grupo. Compare os grupos dentro de cada edição: a prova muda de uma edição para outra, e 2005 e 2008 reúnem ingressantes e toda a área de Computação.Série por ano e grupoAnoNorte — GERCursos com nota · inscrições (Norte)Nordeste — GERCursos com nota · inscrições (Nordeste)Δ (A − B)200533,11110 · 5.74833,11110 · 5.7480,00200831,48165 · 8.74031,48165 · 8.7400,00201132,4879 · 2.46332,4879 · 2.4630,00201443,5966 · 2.38843,5966 · 2.3880,00201740,9772 · 2.53740,9772 · 2.5370,00202136,1976 · 3.09136,1976 · 3.0910,00Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
 }
 `;
 
@@ -1600,7 +1613,7 @@ exports[`ENADE-Time: caracterização > enade ies: filtros na última opção + 
 {
   "aplicado": [
     [
-      "/enade-time/enade/ies?nu_ano=2021&co_regiao=2&co_ies=1234&co_grupo=4004&co_modalidade=1&co_categad=7&co_orgacad=10028",
+      "/enade-time/enade/ies?nu_ano=2021&co_regiao=2&co_uf=28&co_ies=1234&co_grupo=4004&co_modalidade=1&co_categad=7&co_orgacad=10028",
       {
         "scroll": false,
       },
@@ -1648,7 +1661,7 @@ exports[`ENADE-Time: caracterização > enade ies: seletores próprios da tela m
       ],
     },
     "rotulo": "Top N",
-    "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosFiltrosAnoTodos200520082011201420172021RegiãoTodasNorteNordesteUFTodasAC — AcreAM — AmazonasAP — AmapáPA — ParáRO — RondôniaRR — RoraimaTO — TocantinsAL — AlagoasBA — BahiaCE — CearáMA — MaranhãoPB — ParaíbaPE — PernambucoPI — PiauíRN — Rio Grande do NorteSE — SergipeGrupo (curso)Todos40 — Ciência da Computação (código 2005–2008)4004 — Ciência da Computação (código 2011+)ModalidadeTodasEADPresencialCategoria Adm.TodasPública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialOrg. AcadêmicaTodasUniversidadeCentro UniversitárioFaculdadeIF e CEFETCentro de Educação TecnológicaFaculdade IntegradaCód. IESCancelarAplicarRanking de IESIES ordenadas por Nota Geral (NT GER), com filtro mínimo de cursos para reduzir ruído de amostras pequenas.Top N102050100Mín. cursos12510#Cód. IESCat. Adm.Org. Acad.UF (cód.)RegistrosMédia FGMédia CEMédia GER119327510022262248,8349,7949,5625801100282682957,7046,7849,52325641100282544257,9444,5547,9145781100282943957,1242,5846,23525275110028262246,1844,1944,7065831100282343353,1941,7344,6075701100282428157,9538,8843,6585871100282619850,6840,5543,10941100281338055,3738,5542,771044841002023340,6042,9042,35115791100282535356,5737,0541,9412242100282924655,5736,9441,61134700410022265855,9536,6441,4814292100282345550,2938,2741,281531100282839549,5538,1941,0416669510020135053,9136,2740,6817402100282924957,4634,7440,42185481100282132654,5835,6040,3619666210028295760,1033,6440,262018071100262320445,3138,5140,23Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
+    "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosFiltrosAnoTodos200520082011201420172021RegiãoTodasNorteNordesteUFTodasAC — AcreAM — AmazonasAP — AmapáPA — ParáRO — RondôniaRR — RoraimaTO — TocantinsAL — AlagoasBA — BahiaCE — CearáMA — MaranhãoPB — ParaíbaPE — PernambucoPI — PiauíRN — Rio Grande do NorteSE — SergipeGrupo (curso)Todos40 — Computação, área inteira (2005 e 2008)4004 — Computação, bacharelado (2011 em diante)ModalidadeTodasEADPresencialCategoria Adm.TodasPública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialOrg. AcadêmicaTodasUniversidadeCentro UniversitárioFaculdadeIF e CEFETCentro de Educação TecnológicaFaculdade IntegradaCód. IESCancelarAplicarRanking de IESIES ordenadas pela média da Nota Geral (NT GER) entre os seus cursos, com filtro mínimo de cursos para reduzir ruído de amostras pequenas.Top N102050100Mín. cursos12510#Cód. IESCat. Adm.Org. Acad.UF (cód.)RegistrosCursos-anoMédia FGMédia CEMédia GER158011002826829859,9546,2849,712193275100222622148,8349,7949,563256411002825442658,8045,5548,87457811002829439657,5644,7447,96558711002826198658,6744,1147,76657011002824281657,1043,2446,717252751100282622146,1844,1944,708583110028234331251,6142,0844,4792421002829246656,7138,8843,351047004100222658259,8537,6843,2311448410020233140,6042,9042,3512411002813380855,5937,7542,23132921002823455651,6239,0942,2314180711002623204648,5439,4741,751554811002821326656,1436,8141,66165891100282462457,2435,6241,031757911002825353855,4035,6640,60186662100282957261,8133,4940,571945341002017138556,1535,2440,4820577110028276361253,1436,0640,34Médias simples entre os cursos-ano com nota (uma observação por curso em cada edição, sem ponderar pelo número de inscritos). Sem filtro de ano, reúnem edições que não são diretamente comparáveis.Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
     "valor": "100",
   },
   {
@@ -1662,7 +1675,7 @@ exports[`ENADE-Time: caracterização > enade ies: seletores próprios da tela m
       ],
     },
     "rotulo": "Mín. cursos",
-    "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosFiltrosAnoTodos200520082011201420172021RegiãoTodasNorteNordesteUFTodasAC — AcreAM — AmazonasAP — AmapáPA — ParáRO — RondôniaRR — RoraimaTO — TocantinsAL — AlagoasBA — BahiaCE — CearáMA — MaranhãoPB — ParaíbaPE — PernambucoPI — PiauíRN — Rio Grande do NorteSE — SergipeGrupo (curso)Todos40 — Ciência da Computação (código 2005–2008)4004 — Ciência da Computação (código 2011+)ModalidadeTodasEADPresencialCategoria Adm.TodasPública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialOrg. AcadêmicaTodasUniversidadeCentro UniversitárioFaculdadeIF e CEFETCentro de Educação TecnológicaFaculdade IntegradaCód. IESCancelarAplicarRanking de IESIES ordenadas por Nota Geral (NT GER), com filtro mínimo de cursos para reduzir ruído de amostras pequenas.Top N102050100Mín. cursos12510#Cód. IESCat. Adm.Org. Acad.UF (cód.)RegistrosMédia FGMédia CEMédia GER119327510022262248,8349,7949,5625801100282682957,7046,7849,52325641100282544257,9444,5547,9145781100282943957,1242,5846,23525275110028262246,1844,1944,7065831100282343353,1941,7344,6075701100282428157,9538,8843,6585871100282619850,6840,5543,10941100281338055,3738,5542,771044841002023340,6042,9042,35115791100282535356,5737,0541,9412242100282924655,5736,9441,61134700410022265855,9536,6441,4814292100282345550,2938,2741,281531100282839549,5538,1941,0416669510020135053,9136,2740,6817402100282924957,4634,7440,42185481100282132654,5835,6040,3619666210028295760,1033,6440,262018071100262320445,3138,5140,23Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
+    "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosFiltrosAnoTodos200520082011201420172021RegiãoTodasNorteNordesteUFTodasAC — AcreAM — AmazonasAP — AmapáPA — ParáRO — RondôniaRR — RoraimaTO — TocantinsAL — AlagoasBA — BahiaCE — CearáMA — MaranhãoPB — ParaíbaPE — PernambucoPI — PiauíRN — Rio Grande do NorteSE — SergipeGrupo (curso)Todos40 — Computação, área inteira (2005 e 2008)4004 — Computação, bacharelado (2011 em diante)ModalidadeTodasEADPresencialCategoria Adm.TodasPública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialOrg. AcadêmicaTodasUniversidadeCentro UniversitárioFaculdadeIF e CEFETCentro de Educação TecnológicaFaculdade IntegradaCód. IESCancelarAplicarRanking de IESIES ordenadas pela média da Nota Geral (NT GER) entre os seus cursos, com filtro mínimo de cursos para reduzir ruído de amostras pequenas.Top N102050100Mín. cursos12510#Cód. IESCat. Adm.Org. Acad.UF (cód.)RegistrosCursos-anoMédia FGMédia CEMédia GER158011002826829859,9546,2849,712193275100222622148,8349,7949,563256411002825442658,8045,5548,87457811002829439657,5644,7447,96558711002826198658,6744,1147,76657011002824281657,1043,2446,717252751100282622146,1844,1944,708583110028234331251,6142,0844,4792421002829246656,7138,8843,351047004100222658259,8537,6843,2311448410020233140,6042,9042,3512411002813380855,5937,7542,23132921002823455651,6239,0942,2314180711002623204648,5439,4741,751554811002821326656,1436,8141,66165891100282462457,2435,6241,031757911002825353855,4035,6640,60186662100282957261,8133,4940,571945341002017138556,1535,2440,4820577110028276361253,1436,0640,34Médias simples entre os cursos-ano com nota (uma observação por curso em cada edição, sem ponderar pelo número de inscritos). Sem filtro de ano, reúnem edições que não são diretamente comparáveis.Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
     "valor": "10",
   },
 ]
@@ -1904,11 +1917,11 @@ exports[`ENADE-Time: caracterização > enade ies: texto, cabeçalho, campos, li
         ],
         [
           "40",
-          "40 — Ciência da Computação (código 2005–2008)",
+          "40 — Computação, área inteira (2005 e 2008)",
         ],
         [
           "4004",
-          "4004 — Ciência da Computação (código 2011+)",
+          "4004 — Computação, bacharelado (2011 em diante)",
         ],
       ],
       "rotulo": "Grupo (curso)",
@@ -2100,7 +2113,7 @@ exports[`ENADE-Time: caracterização > enade ies: texto, cabeçalho, campos, li
     "/enade-time/enade/comparar",
     "/enade-time/enade/registros",
   ],
-  "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosFiltrosAnoTodos200520082011201420172021RegiãoTodasNorteNordesteUFTodasAC — AcreAM — AmazonasAP — AmapáPA — ParáRO — RondôniaRR — RoraimaTO — TocantinsAL — AlagoasBA — BahiaCE — CearáMA — MaranhãoPB — ParaíbaPE — PernambucoPI — PiauíRN — Rio Grande do NorteSE — SergipeGrupo (curso)Todos40 — Ciência da Computação (código 2005–2008)4004 — Ciência da Computação (código 2011+)ModalidadeTodasEADPresencialCategoria Adm.TodasPública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialOrg. AcadêmicaTodasUniversidadeCentro UniversitárioFaculdadeIF e CEFETCentro de Educação TecnológicaFaculdade IntegradaCód. IESCancelarAplicarRanking de IESIES ordenadas por Nota Geral (NT GER), com filtro mínimo de cursos para reduzir ruído de amostras pequenas.Top N102050100Mín. cursos12510#Cód. IESCat. Adm.Org. Acad.UF (cód.)RegistrosMédia FGMédia CEMédia GER119327510022262248,8349,7949,5625801100282682957,7046,7849,52325641100282544257,9444,5547,9145781100282943957,1242,5846,23525275110028262246,1844,1944,7065831100282343353,1941,7344,6075701100282428157,9538,8843,6585871100282619850,6840,5543,10941100281338055,3738,5542,771044841002023340,6042,9042,35115791100282535356,5737,0541,9412242100282924655,5736,9441,61134700410022265855,9536,6441,4814292100282345550,2938,2741,281531100282839549,5538,1941,0416669510020135053,9136,2740,6817402100282924957,4634,7440,42185481100282132654,5835,6040,3619666210028295760,1033,6440,262018071100262320445,3138,5140,23Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
+  "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosFiltrosAnoTodos200520082011201420172021RegiãoTodasNorteNordesteUFTodasAC — AcreAM — AmazonasAP — AmapáPA — ParáRO — RondôniaRR — RoraimaTO — TocantinsAL — AlagoasBA — BahiaCE — CearáMA — MaranhãoPB — ParaíbaPE — PernambucoPI — PiauíRN — Rio Grande do NorteSE — SergipeGrupo (curso)Todos40 — Computação, área inteira (2005 e 2008)4004 — Computação, bacharelado (2011 em diante)ModalidadeTodasEADPresencialCategoria Adm.TodasPública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialOrg. AcadêmicaTodasUniversidadeCentro UniversitárioFaculdadeIF e CEFETCentro de Educação TecnológicaFaculdade IntegradaCód. IESCancelarAplicarRanking de IESIES ordenadas pela média da Nota Geral (NT GER) entre os seus cursos, com filtro mínimo de cursos para reduzir ruído de amostras pequenas.Top N102050100Mín. cursos12510#Cód. IESCat. Adm.Org. Acad.UF (cód.)RegistrosCursos-anoMédia FGMédia CEMédia GER158011002826829859,9546,2849,712193275100222622148,8349,7949,563256411002825442658,8045,5548,87457811002829439657,5644,7447,96558711002826198658,6744,1147,76657011002824281657,1043,2446,717252751100282622146,1844,1944,708583110028234331251,6142,0844,4792421002829246656,7138,8843,351047004100222658259,8537,6843,2311448410020233140,6042,9042,3512411002813380855,5937,7542,23132921002823455651,6239,0942,2314180711002623204648,5439,4741,751554811002821326656,1436,8141,66165891100282462457,2435,6241,031757911002825353855,4035,6640,60186662100282957261,8133,4940,571945341002017138556,1535,2440,4820577110028276361253,1436,0640,34Médias simples entre os cursos-ano com nota (uma observação por curso em cada edição, sem ponderar pelo número de inscritos). Sem filtro de ano, reúnem edições que não são diretamente comparáveis.Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
 }
 `;
 
@@ -2108,7 +2121,7 @@ exports[`ENADE-Time: caracterização > enade regional: filtros na última opç�
 {
   "aplicado": [
     [
-      "/enade-time/enade/regional?nu_ano=2021&co_regiao=2&co_ies=1234&co_grupo=4004&co_modalidade=1&co_categad=7&co_orgacad=10028",
+      "/enade-time/enade/regional?nu_ano=2021&co_regiao=2&co_uf=28&co_ies=1234&co_grupo=4004&co_modalidade=1&co_categad=7&co_orgacad=10028",
       {
         "scroll": false,
       },
@@ -2377,11 +2390,11 @@ exports[`ENADE-Time: caracterização > enade regional: texto, cabeçalho, campo
         ],
         [
           "40",
-          "40 — Ciência da Computação (código 2005–2008)",
+          "40 — Computação, área inteira (2005 e 2008)",
         ],
         [
           "4004",
-          "4004 — Ciência da Computação (código 2011+)",
+          "4004 — Computação, bacharelado (2011 em diante)",
         ],
       ],
       "rotulo": "Grupo (curso)",
@@ -2519,13 +2532,14 @@ exports[`ENADE-Time: caracterização > enade regional: texto, cabeçalho, campo
         "data": [
           {
             "co_regiao": 1,
-            "desvio_padrao": 8.208757456270224,
+            "cursos_ano_com_nota": 146,
+            "desvio_padrao": 8.984792886098615,
             "desvio_padrao_ce_curso_ano": 7.740755552246062,
-            "desvio_padrao_fg_curso_ano": 8.984792886098619,
-            "desvio_padrao_ger_curso_ano": 6.970884275529116,
-            "media_geral": 49.18530868719611,
-            "media_geral_ce": 27.149323144246353,
-            "media_geral_ger": 32.663249594813614,
+            "desvio_padrao_fg_curso_ano": 8.984792886098615,
+            "desvio_padrao_ger_curso_ano": 6.970884275529113,
+            "media_geral": 49.10633767123287,
+            "media_geral_ce": 27.352123972602737,
+            "media_geral_ger": 32.796965753424644,
             "media_max": 79.2,
             "media_min": 26.8167,
             "nome": "Norte",
@@ -2534,13 +2548,14 @@ exports[`ENADE-Time: caracterização > enade regional: texto, cabeçalho, campo
           },
           {
             "co_regiao": 2,
-            "desvio_padrao": 8.971560293077578,
-            "desvio_padrao_ce_curso_ano": 9.614510354611545,
+            "cursos_ano_com_nota": 422,
+            "desvio_padrao": 9.557075390057125,
+            "desvio_padrao_ce_curso_ano": 9.61451029764526,
             "desvio_padrao_fg_curso_ano": 9.557075390057125,
-            "desvio_padrao_ger_curso_ano": 8.337653395191134,
-            "media_geral": 50.850822789572696,
-            "media_geral_ce": 31.416384509540446,
-            "media_geral_ger": 36.28115758667025,
+            "desvio_padrao_ger_curso_ano": 8.337653395191142,
+            "media_geral": 50.972390284360166,
+            "media_geral_ce": 30.999579620853076,
+            "media_geral_ger": 36.00030947867301,
             "media_max": 75.8364,
             "media_min": 4.0556,
             "nome": "Nordeste",
@@ -2636,7 +2651,7 @@ exports[`ENADE-Time: caracterização > enade regional: texto, cabeçalho, campo
     "/enade-time/enade/comparar",
     "/enade-time/enade/registros",
   ],
-  "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosFiltrosAnoTodos200520082011201420172021RegiãoTodasNorteNordesteUFTodasAC — AcreAM — AmazonasAP — AmapáPA — ParáRO — RondôniaRR — RoraimaTO — TocantinsAL — AlagoasBA — BahiaCE — CearáMA — MaranhãoPB — ParaíbaPE — PernambucoPI — PiauíRN — Rio Grande do NorteSE — SergipeGrupo (curso)Todos40 — Ciência da Computação (código 2005–2008)4004 — Ciência da Computação (código 2011+)ModalidadeTodasEADPresencialCategoria Adm.TodasPública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialOrg. AcadêmicaTodasUniversidadeCentro UniversitárioFaculdadeIF e CEFETCentro de Educação TecnológicaFaculdade IntegradaCód. IESCancelarAplicarMédia Nota Geral por regiãoComparação Norte vs. Nordeste — médias da Nota Geral (NT GER) e volume de registros.Detalhamento por regiãoRegiãoRegistrosMédia FGMínima FGMáxima FGDesvio-padrão FGMédia CEDesvio-padrão CEMédia GERDesvio-padrão GERNorte6.29949,1926,8279,208,9827,157,7432,666,97Nordeste18.66850,854,0675,849,5631,429,6136,288,34Médias por inscrição (cada curso pesa pelo número de inscritos). Desvios-padrão calculados entre as médias de curso (uma observação por curso-ano); sem filtro de ano, reúnem edições que não são diretamente comparáveis.Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
+  "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosFiltrosAnoTodos200520082011201420172021RegiãoTodasNorteNordesteUFTodasAC — AcreAM — AmazonasAP — AmapáPA — ParáRO — RondôniaRR — RoraimaTO — TocantinsAL — AlagoasBA — BahiaCE — CearáMA — MaranhãoPB — ParaíbaPE — PernambucoPI — PiauíRN — Rio Grande do NorteSE — SergipeGrupo (curso)Todos40 — Computação, área inteira (2005 e 2008)4004 — Computação, bacharelado (2011 em diante)ModalidadeTodasEADPresencialCategoria Adm.TodasPública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialOrg. AcadêmicaTodasUniversidadeCentro UniversitárioFaculdadeIF e CEFETCentro de Educação TecnológicaFaculdade IntegradaCód. IESCancelarAplicarMédia Nota Geral por regiãoComparação Norte vs. Nordeste — médias da Nota Geral (NT GER) e volume de registros.Detalhamento por regiãoRegiãoRegistrosCursos-anoMédia FGMínima FGMáxima FGDesvio-padrão FGMédia CEDesvio-padrão CEMédia GERDesvio-padrão GERNorte6.29914649,1126,8279,208,9827,357,7432,806,97Nordeste18.66842250,974,0675,849,5631,009,6136,008,34Médias simples e desvios-padrão entre os cursos-ano com nota (uma observação por curso em cada edição, sem ponderar pelo número de inscritos). Sem filtro de ano, reúnem edições que não são diretamente comparáveis.Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
 }
 `;
 
@@ -2644,7 +2659,7 @@ exports[`ENADE-Time: caracterização > enade registros: filtros na última opç
 {
   "aplicado": [
     [
-      "/enade-time/enade/registros?nu_ano=2021&co_regiao=2&co_ies=1234&co_grupo=4004&co_modalidade=1&co_categad=7&co_orgacad=10028",
+      "/enade-time/enade/registros?nu_ano=2021&co_regiao=2&co_uf=28&co_ies=1234&co_grupo=4004&co_modalidade=1&co_categad=7&co_orgacad=10028",
       {
         "scroll": false,
       },
@@ -2692,7 +2707,7 @@ exports[`ENADE-Time: caracterização > enade registros: seletores próprios da 
       ],
     },
     "rotulo": "Itens por página",
-    "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosFiltrosAnoTodos200520082011201420172021RegiãoTodasNorteNordesteUFTodasAC — AcreAM — AmazonasAP — AmapáPA — ParáRO — RondôniaRR — RoraimaTO — TocantinsAL — AlagoasBA — BahiaCE — CearáMA — MaranhãoPB — ParaíbaPE — PernambucoPI — PiauíRN — Rio Grande do NorteSE — SergipeGrupo (curso)Todos40 — Ciência da Computação (código 2005–2008)4004 — Ciência da Computação (código 2011+)ModalidadeTodasEADPresencialCategoria Adm.TodasPública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialOrg. AcadêmicaTodasUniversidadeCentro UniversitárioFaculdadeIF e CEFETCentro de Educação TecnológicaFaculdade IntegradaCód. IESCancelarAplicarRegistros (paginados)Listagem bruta da tabela fato, com paginação no servidor. Combine com os filtros acima.Itens por página102550100250Mostrando 1–50 de 24.967 registros (500 páginas)Página 1 / 500IDAnoIESCursoCateg.Org.GrupoModal.UFRegiãoMédia NT FGMédia NT CEMédia NT GER12005331711002840—28256,9832,6538,7322005331711002840—28256,9832,6538,7332005331711002840—28256,9832,6538,7342005331711002840—28256,9832,6538,7352005331711002840—28256,9832,6538,7362005331711002840—28256,9832,6538,7372005331711002840—28256,9832,6538,7382005331711002840—28256,9832,6538,7392005331711002840—28256,9832,6538,73102005331711002840—28256,9832,6538,73112005331711002840—28256,9832,6538,73122005331711002840—28256,9832,6538,73132005331711002840—28256,9832,6538,73142005331711002840—28256,9832,6538,73152005331711002840—28256,9832,6538,73162005331711002840—28256,9832,6538,73172005331711002840—28256,9832,6538,73182005331711002840—28256,9832,6538,73192005331711002840—28256,9832,6538,73202005331711002840—28256,9832,6538,73212005331711002840—28256,9832,6538,73222005331711002840—28256,9832,6538,73232005331711002840—28256,9832,6538,73242005331711002840—28256,9832,6538,73252005331711002840—28256,9832,6538,73262005331711002840—28256,9832,6538,73272005331711002840—28256,9832,6538,73282005331711002840—28256,9832,6538,73292005331711002840—28256,9832,6538,73302005331711002840—28256,9832,6538,73312005331711002840—28256,9832,6538,73322005331711002840—28256,9832,6538,73332005331711002840—28256,9832,6538,73342005331711002840—28256,9832,6538,73352005331711002840—28256,9832,6538,73362005331711002840—28256,9832,6538,73372005331711002840—28256,9832,6538,73382005331711002840—28256,9832,6538,73392005331711002840—28256,9832,6538,73402005331711002840—28256,9832,6538,73412005331711002840—28256,9832,6538,73422005331711002840—28256,9832,6538,73432005331711002840—28256,9832,6538,73442005331711002840—28256,9832,6538,73452005331711002840—28256,9832,6538,73462005331711002840—28256,9832,6538,73472005331711002840—28256,9832,6538,73482005331711002840—28256,9832,6538,73492005331711002840—28256,9832,6538,73502005551311002840—22270,3128,1938,70Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
+    "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosFiltrosAnoTodos200520082011201420172021RegiãoTodasNorteNordesteUFTodasAC — AcreAM — AmazonasAP — AmapáPA — ParáRO — RondôniaRR — RoraimaTO — TocantinsAL — AlagoasBA — BahiaCE — CearáMA — MaranhãoPB — ParaíbaPE — PernambucoPI — PiauíRN — Rio Grande do NorteSE — SergipeGrupo (curso)Todos40 — Computação, área inteira (2005 e 2008)4004 — Computação, bacharelado (2011 em diante)ModalidadeTodasEADPresencialCategoria Adm.TodasPública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialOrg. AcadêmicaTodasUniversidadeCentro UniversitárioFaculdadeIF e CEFETCentro de Educação TecnológicaFaculdade IntegradaCód. IESCancelarAplicarRegistros (paginados)Listagem bruta da tabela fato, com paginação no servidor. Combine com os filtros acima.Itens por página102550100250Mostrando 1–50 de 24.967 registros (500 páginas)Página 1 / 500IDAnoIESCursoCateg.Org.GrupoModal.UFRegiãoMédia NT FGMédia NT CEMédia NT GER12005331711002840—28256,9832,6538,7322005331711002840—28256,9832,6538,7332005331711002840—28256,9832,6538,7342005331711002840—28256,9832,6538,7352005331711002840—28256,9832,6538,7362005331711002840—28256,9832,6538,7372005331711002840—28256,9832,6538,7382005331711002840—28256,9832,6538,7392005331711002840—28256,9832,6538,73102005331711002840—28256,9832,6538,73112005331711002840—28256,9832,6538,73122005331711002840—28256,9832,6538,73132005331711002840—28256,9832,6538,73142005331711002840—28256,9832,6538,73152005331711002840—28256,9832,6538,73162005331711002840—28256,9832,6538,73172005331711002840—28256,9832,6538,73182005331711002840—28256,9832,6538,73192005331711002840—28256,9832,6538,73202005331711002840—28256,9832,6538,73212005331711002840—28256,9832,6538,73222005331711002840—28256,9832,6538,73232005331711002840—28256,9832,6538,73242005331711002840—28256,9832,6538,73252005331711002840—28256,9832,6538,73262005331711002840—28256,9832,6538,73272005331711002840—28256,9832,6538,73282005331711002840—28256,9832,6538,73292005331711002840—28256,9832,6538,73302005331711002840—28256,9832,6538,73312005331711002840—28256,9832,6538,73322005331711002840—28256,9832,6538,73332005331711002840—28256,9832,6538,73342005331711002840—28256,9832,6538,73352005331711002840—28256,9832,6538,73362005331711002840—28256,9832,6538,73372005331711002840—28256,9832,6538,73382005331711002840—28256,9832,6538,73392005331711002840—28256,9832,6538,73402005331711002840—28256,9832,6538,73412005331711002840—28256,9832,6538,73422005331711002840—28256,9832,6538,73432005331711002840—28256,9832,6538,73442005331711002840—28256,9832,6538,73452005331711002840—28256,9832,6538,73462005331711002840—28256,9832,6538,73472005331711002840—28256,9832,6538,73482005331711002840—28256,9832,6538,73492005331711002840—28256,9832,6538,73502005551311002840—22270,3128,1938,70Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
     "valor": "250",
   },
 ]
@@ -2934,11 +2949,11 @@ exports[`ENADE-Time: caracterização > enade registros: texto, cabeçalho, camp
         ],
         [
           "40",
-          "40 — Ciência da Computação (código 2005–2008)",
+          "40 — Computação, área inteira (2005 e 2008)",
         ],
         [
           "4004",
-          "4004 — Ciência da Computação (código 2011+)",
+          "4004 — Computação, bacharelado (2011 em diante)",
         ],
       ],
       "rotulo": "Grupo (curso)",
@@ -3124,7 +3139,7 @@ exports[`ENADE-Time: caracterização > enade registros: texto, cabeçalho, camp
     "/enade-time/enade/comparar",
     "/enade-time/enade/registros",
   ],
-  "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosFiltrosAnoTodos200520082011201420172021RegiãoTodasNorteNordesteUFTodasAC — AcreAM — AmazonasAP — AmapáPA — ParáRO — RondôniaRR — RoraimaTO — TocantinsAL — AlagoasBA — BahiaCE — CearáMA — MaranhãoPB — ParaíbaPE — PernambucoPI — PiauíRN — Rio Grande do NorteSE — SergipeGrupo (curso)Todos40 — Ciência da Computação (código 2005–2008)4004 — Ciência da Computação (código 2011+)ModalidadeTodasEADPresencialCategoria Adm.TodasPública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialOrg. AcadêmicaTodasUniversidadeCentro UniversitárioFaculdadeIF e CEFETCentro de Educação TecnológicaFaculdade IntegradaCód. IESCancelarAplicarRegistros (paginados)Listagem bruta da tabela fato, com paginação no servidor. Combine com os filtros acima.Itens por página102550100250Mostrando 1–50 de 24.967 registros (500 páginas)Página 1 / 500IDAnoIESCursoCateg.Org.GrupoModal.UFRegiãoMédia NT FGMédia NT CEMédia NT GER12005331711002840—28256,9832,6538,7322005331711002840—28256,9832,6538,7332005331711002840—28256,9832,6538,7342005331711002840—28256,9832,6538,7352005331711002840—28256,9832,6538,7362005331711002840—28256,9832,6538,7372005331711002840—28256,9832,6538,7382005331711002840—28256,9832,6538,7392005331711002840—28256,9832,6538,73102005331711002840—28256,9832,6538,73112005331711002840—28256,9832,6538,73122005331711002840—28256,9832,6538,73132005331711002840—28256,9832,6538,73142005331711002840—28256,9832,6538,73152005331711002840—28256,9832,6538,73162005331711002840—28256,9832,6538,73172005331711002840—28256,9832,6538,73182005331711002840—28256,9832,6538,73192005331711002840—28256,9832,6538,73202005331711002840—28256,9832,6538,73212005331711002840—28256,9832,6538,73222005331711002840—28256,9832,6538,73232005331711002840—28256,9832,6538,73242005331711002840—28256,9832,6538,73252005331711002840—28256,9832,6538,73262005331711002840—28256,9832,6538,73272005331711002840—28256,9832,6538,73282005331711002840—28256,9832,6538,73292005331711002840—28256,9832,6538,73302005331711002840—28256,9832,6538,73312005331711002840—28256,9832,6538,73322005331711002840—28256,9832,6538,73332005331711002840—28256,9832,6538,73342005331711002840—28256,9832,6538,73352005331711002840—28256,9832,6538,73362005331711002840—28256,9832,6538,73372005331711002840—28256,9832,6538,73382005331711002840—28256,9832,6538,73392005331711002840—28256,9832,6538,73402005331711002840—28256,9832,6538,73412005331711002840—28256,9832,6538,73422005331711002840—28256,9832,6538,73432005331711002840—28256,9832,6538,73442005331711002840—28256,9832,6538,73452005331711002840—28256,9832,6538,73462005331711002840—28256,9832,6538,73472005331711002840—28256,9832,6538,73482005331711002840—28256,9832,6538,73492005331711002840—28256,9832,6538,73502005551311002840—22270,3128,1938,70Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
+  "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosFiltrosAnoTodos200520082011201420172021RegiãoTodasNorteNordesteUFTodasAC — AcreAM — AmazonasAP — AmapáPA — ParáRO — RondôniaRR — RoraimaTO — TocantinsAL — AlagoasBA — BahiaCE — CearáMA — MaranhãoPB — ParaíbaPE — PernambucoPI — PiauíRN — Rio Grande do NorteSE — SergipeGrupo (curso)Todos40 — Computação, área inteira (2005 e 2008)4004 — Computação, bacharelado (2011 em diante)ModalidadeTodasEADPresencialCategoria Adm.TodasPública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialOrg. AcadêmicaTodasUniversidadeCentro UniversitárioFaculdadeIF e CEFETCentro de Educação TecnológicaFaculdade IntegradaCód. IESCancelarAplicarRegistros (paginados)Listagem bruta da tabela fato, com paginação no servidor. Combine com os filtros acima.Itens por página102550100250Mostrando 1–50 de 24.967 registros (500 páginas)Página 1 / 500IDAnoIESCursoCateg.Org.GrupoModal.UFRegiãoMédia NT FGMédia NT CEMédia NT GER12005331711002840—28256,9832,6538,7322005331711002840—28256,9832,6538,7332005331711002840—28256,9832,6538,7342005331711002840—28256,9832,6538,7352005331711002840—28256,9832,6538,7362005331711002840—28256,9832,6538,7372005331711002840—28256,9832,6538,7382005331711002840—28256,9832,6538,7392005331711002840—28256,9832,6538,73102005331711002840—28256,9832,6538,73112005331711002840—28256,9832,6538,73122005331711002840—28256,9832,6538,73132005331711002840—28256,9832,6538,73142005331711002840—28256,9832,6538,73152005331711002840—28256,9832,6538,73162005331711002840—28256,9832,6538,73172005331711002840—28256,9832,6538,73182005331711002840—28256,9832,6538,73192005331711002840—28256,9832,6538,73202005331711002840—28256,9832,6538,73212005331711002840—28256,9832,6538,73222005331711002840—28256,9832,6538,73232005331711002840—28256,9832,6538,73242005331711002840—28256,9832,6538,73252005331711002840—28256,9832,6538,73262005331711002840—28256,9832,6538,73272005331711002840—28256,9832,6538,73282005331711002840—28256,9832,6538,73292005331711002840—28256,9832,6538,73302005331711002840—28256,9832,6538,73312005331711002840—28256,9832,6538,73322005331711002840—28256,9832,6538,73332005331711002840—28256,9832,6538,73342005331711002840—28256,9832,6538,73352005331711002840—28256,9832,6538,73362005331711002840—28256,9832,6538,73372005331711002840—28256,9832,6538,73382005331711002840—28256,9832,6538,73392005331711002840—28256,9832,6538,73402005331711002840—28256,9832,6538,73412005331711002840—28256,9832,6538,73422005331711002840—28256,9832,6538,73432005331711002840—28256,9832,6538,73442005331711002840—28256,9832,6538,73452005331711002840—28256,9832,6538,73462005331711002840—28256,9832,6538,73472005331711002840—28256,9832,6538,73482005331711002840—28256,9832,6538,73492005331711002840—28256,9832,6538,73502005551311002840—22270,3128,1938,70Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
 }
 `;
 
@@ -3132,7 +3147,7 @@ exports[`ENADE-Time: caracterização > enade uf: filtros na última opção + A
 {
   "aplicado": [
     [
-      "/enade-time/enade/uf?nu_ano=2021&co_regiao=2&co_ies=1234&co_grupo=4004&co_modalidade=1&co_categad=7&co_orgacad=10028",
+      "/enade-time/enade/uf?nu_ano=2021&co_regiao=2&co_uf=28&co_ies=1234&co_grupo=4004&co_modalidade=1&co_categad=7&co_orgacad=10028",
       {
         "scroll": false,
       },
@@ -3401,11 +3416,11 @@ exports[`ENADE-Time: caracterização > enade uf: texto, cabeçalho, campos, lin
         ],
         [
           "40",
-          "40 — Ciência da Computação (código 2005–2008)",
+          "40 — Computação, área inteira (2005 e 2008)",
         ],
         [
           "4004",
-          "4004 — Ciência da Computação (código 2011+)",
+          "4004 — Computação, bacharelado (2011 em diante)",
         ],
       ],
       "rotulo": "Grupo (curso)",
@@ -3544,13 +3559,14 @@ exports[`ENADE-Time: caracterização > enade uf: texto, cabeçalho, campos, lin
           {
             "co_regiao": 2,
             "co_uf": 28,
-            "desvio_padrao": 7.550797970706717,
-            "desvio_padrao_ce_curso_ano": 7.82320642334661,
+            "cursos_ano_com_nota": 16,
+            "desvio_padrao": 7.272122590250043,
+            "desvio_padrao_ce_curso_ano": 7.823206423346611,
             "desvio_padrao_fg_curso_ano": 7.272122590250043,
-            "desvio_padrao_ger_curso_ano": 6.6351136662456645,
-            "media_geral": 49.714268289085545,
-            "media_geral_ce": 35.53243067846608,
-            "media_geral_ger": 39.0831314159292,
+            "desvio_padrao_ger_curso_ano": 6.635113666245668,
+            "media_geral": 50.14923125,
+            "media_geral_ce": 34.76863125,
+            "media_geral_ger": 38.6184,
             "media_max": 62.7116,
             "media_min": 39.8695,
             "nome": "Sergipe",
@@ -3560,14 +3576,33 @@ exports[`ENADE-Time: caracterização > enade uf: texto, cabeçalho, campos, lin
           },
           {
             "co_regiao": 2,
+            "co_uf": 23,
+            "cursos_ano_com_nota": 67,
+            "desvio_padrao": 8.80138707344158,
+            "desvio_padrao_ce_curso_ano": 9.969765184814952,
+            "desvio_padrao_fg_curso_ano": 8.80138707344158,
+            "desvio_padrao_ger_curso_ano": 8.268153583915453,
+            "media_geral": 50.11431641791045,
+            "media_geral_ce": 33.47144179104477,
+            "media_geral_ger": 37.64132835820896,
+            "media_max": 70.3188,
+            "media_min": 32.8953,
+            "nome": "Ceará",
+            "sigla": "CE",
+            "total_cursos": 26,
+            "total_registros": 2927,
+          },
+          {
+            "co_regiao": 2,
             "co_uf": 25,
-            "desvio_padrao": 9.812698813665211,
-            "desvio_padrao_ce_curso_ano": 10.475491242263063,
+            "cursos_ano_com_nota": 36,
+            "desvio_padrao": 10.010195208508396,
+            "desvio_padrao_ce_curso_ano": 10.475491242263066,
             "desvio_padrao_fg_curso_ano": 10.010195208508396,
-            "desvio_padrao_ger_curso_ano": 8.828695715032593,
-            "media_geral": 52.034127050113895,
-            "media_geral_ce": 34.491253872437355,
-            "media_geral_ger": 38.88382181093394,
+            "desvio_padrao_ger_curso_ano": 8.828695715032591,
+            "media_geral": 51.41568888888889,
+            "media_geral_ce": 32.622711111111116,
+            "media_geral_ger": 37.327422222222225,
             "media_max": 70.2872,
             "media_min": 31.2,
             "nome": "Paraíba",
@@ -3578,13 +3613,14 @@ exports[`ENADE-Time: caracterização > enade uf: texto, cabeçalho, campos, lin
           {
             "co_regiao": 2,
             "co_uf": 26,
-            "desvio_padrao": 9.68182338284341,
-            "desvio_padrao_ce_curso_ano": 9.918232748782659,
+            "cursos_ano_com_nota": 70,
+            "desvio_padrao": 10.78879598854579,
+            "desvio_padrao_ce_curso_ano": 9.918232748782662,
             "desvio_padrao_fg_curso_ano": 10.78879598854579,
             "desvio_padrao_ger_curso_ano": 8.84444475618832,
-            "media_geral": 50.54515608846256,
-            "media_geral_ce": 32.90900074606981,
-            "media_geral_ger": 37.32607612576605,
+            "media_geral": 51.74034142857142,
+            "media_geral_ce": 32.02925571428572,
+            "media_geral_ger": 36.965822857142854,
             "media_max": 75.8364,
             "media_min": 28.7625,
             "nome": "Pernambuco",
@@ -3594,31 +3630,15 @@ exports[`ENADE-Time: caracterização > enade uf: texto, cabeçalho, campos, lin
           },
           {
             "co_regiao": 2,
-            "co_uf": 23,
-            "desvio_padrao": 8.152108628083674,
-            "desvio_padrao_ce_curso_ano": 9.96976518481495,
-            "desvio_padrao_fg_curso_ano": 8.80138707344158,
-            "desvio_padrao_ger_curso_ano": 8.268153583915453,
-            "media_geral": 49.72731270925863,
-            "media_geral_ce": 32.838888691493,
-            "media_geral_ger": 37.06819371370003,
-            "media_max": 70.3188,
-            "media_min": 32.8953,
-            "nome": "Ceará",
-            "sigla": "CE",
-            "total_cursos": 26,
-            "total_registros": 2927,
-          },
-          {
-            "co_regiao": 2,
             "co_uf": 24,
-            "desvio_padrao": 6.197206996882211,
-            "desvio_padrao_ce_curso_ano": 9.91751433888335,
-            "desvio_padrao_fg_curso_ano": 7.502718937207281,
-            "desvio_padrao_ger_curso_ano": 8.266264353139931,
-            "media_geral": 53.48974503816794,
-            "media_geral_ce": 30.38325335029686,
-            "media_geral_ger": 36.16546505513147,
+            "cursos_ano_com_nota": 39,
+            "desvio_padrao": 7.5027189372072804,
+            "desvio_padrao_ce_curso_ano": 9.917514338883345,
+            "desvio_padrao_fg_curso_ano": 7.5027189372072804,
+            "desvio_padrao_ger_curso_ano": 8.26626435313993,
+            "media_geral": 52.6523923076923,
+            "media_geral_ce": 31.100541025641025,
+            "media_geral_ger": 36.4947923076923,
             "media_max": 65.41,
             "media_min": 35.7,
             "nome": "Rio Grande do Norte",
@@ -3629,13 +3649,14 @@ exports[`ENADE-Time: caracterização > enade uf: texto, cabeçalho, campos, lin
           {
             "co_regiao": 2,
             "co_uf": 29,
-            "desvio_padrao": 8.42479875022165,
-            "desvio_padrao_ce_curso_ano": 8.963307518800692,
-            "desvio_padrao_fg_curso_ano": 9.18113635748741,
-            "desvio_padrao_ger_curso_ano": 8.111037211417194,
-            "media_geral": 52.47983507635354,
-            "media_geral_ce": 29.944390143452104,
-            "media_geral_ger": 35.58076099028228,
+            "cursos_ano_com_nota": 95,
+            "desvio_padrao": 9.181136357487409,
+            "desvio_padrao_ce_curso_ano": 8.963307370183463,
+            "desvio_padrao_fg_curso_ano": 9.181136357487409,
+            "desvio_padrao_ger_curso_ano": 8.111037211417191,
+            "media_geral": 52.000496842105285,
+            "media_geral_ce": 29.94592631578948,
+            "media_geral_ger": 35.46361052631578,
             "media_max": 71.0966,
             "media_min": 11.1944,
             "nome": "Bahia",
@@ -3645,65 +3666,15 @@ exports[`ENADE-Time: caracterização > enade uf: texto, cabeçalho, campos, lin
           },
           {
             "co_regiao": 2,
-            "co_uf": 21,
-            "desvio_padrao": 6.9428622852635185,
-            "desvio_padrao_ce_curso_ano": 8.060656994315998,
-            "desvio_padrao_fg_curso_ano": 8.011779058485363,
-            "desvio_padrao_ger_curso_ano": 6.536495857096992,
-            "media_geral": 51.21467888799356,
-            "media_geral_ce": 28.954613779210316,
-            "media_geral_ger": 34.52690080580177,
-            "media_max": 63.613,
-            "media_min": 29.1947,
-            "nome": "Maranhão",
-            "sigla": "MA",
-            "total_cursos": 10,
-            "total_registros": 1241,
-          },
-          {
-            "co_regiao": 2,
-            "co_uf": 22,
-            "desvio_padrao": 10.132819699888422,
-            "desvio_padrao_ce_curso_ano": 8.922407393346779,
-            "desvio_padrao_fg_curso_ano": 11.415930700993629,
-            "desvio_padrao_ger_curso_ano": 7.898650850402743,
-            "media_geral": 50.87867595445412,
-            "media_geral_ce": 28.44543556597455,
-            "media_geral_ger": 34.06272819825854,
-            "media_max": 70.3125,
-            "media_min": 4.0556,
-            "nome": "Piauí",
-            "sigla": "PI",
-            "total_cursos": 20,
-            "total_registros": 1520,
-          },
-          {
-            "co_regiao": 1,
-            "co_uf": 13,
-            "desvio_padrao": 8.452375459292359,
-            "desvio_padrao_ce_curso_ano": 9.375540081779441,
-            "desvio_padrao_fg_curso_ano": 8.488515325737794,
-            "desvio_padrao_ger_curso_ano": 8.109286141273909,
-            "media_geral": 47.75305366093366,
-            "media_geral_ce": 28.629980442260443,
-            "media_geral_ger": 33.41688732186732,
-            "media_max": 66.4652,
-            "media_min": 29.8571,
-            "nome": "Amazonas",
-            "sigla": "AM",
-            "total_cursos": 14,
-            "total_registros": 2035,
-          },
-          {
-            "co_regiao": 2,
             "co_uf": 27,
-            "desvio_padrao": 9.214908406995178,
+            "cursos_ano_com_nota": 26,
+            "desvio_padrao": 10.305065604617058,
             "desvio_padrao_ce_curso_ano": 9.698503712179207,
             "desvio_padrao_fg_curso_ano": 10.305065604617058,
-            "desvio_padrao_ger_curso_ano": 9.146196436387347,
-            "media_geral": 44.866246496815286,
-            "media_geral_ce": 29.11948734076433,
-            "media_geral_ger": 33.06253710191083,
+            "desvio_padrao_ger_curso_ano": 9.14619643638735,
+            "media_geral": 47.79371153846153,
+            "media_geral_ce": 30.559334615384614,
+            "media_geral_ger": 34.87774615384615,
             "media_max": 64.4286,
             "media_min": 31.5471,
             "nome": "Alagoas",
@@ -3712,32 +3683,34 @@ exports[`ENADE-Time: caracterização > enade uf: texto, cabeçalho, campos, lin
             "total_registros": 1256,
           },
           {
-            "co_regiao": 1,
-            "co_uf": 17,
-            "desvio_padrao": 8.888771025683665,
-            "desvio_padrao_ce_curso_ano": 6.8606959785947765,
-            "desvio_padrao_fg_curso_ano": 11.153486729659727,
-            "desvio_padrao_ger_curso_ano": 7.146700556108221,
-            "media_geral": 48.51417722222222,
-            "media_geral_ce": 27.83458911111111,
-            "media_geral_ger": 33.009867,
-            "media_max": 79.2,
-            "media_min": 26.8167,
-            "nome": "Tocantins",
-            "sigla": "TO",
-            "total_cursos": 8,
-            "total_registros": 904,
+            "co_regiao": 2,
+            "co_uf": 21,
+            "cursos_ano_com_nota": 26,
+            "desvio_padrao": 8.011779058485363,
+            "desvio_padrao_ce_curso_ano": 8.060656994315998,
+            "desvio_padrao_fg_curso_ano": 8.011779058485363,
+            "desvio_padrao_ger_curso_ano": 6.536495857096995,
+            "media_geral": 50.63769615384616,
+            "media_geral_ce": 29.29961923076923,
+            "media_geral_ger": 34.64177692307693,
+            "media_max": 63.613,
+            "media_min": 29.1947,
+            "nome": "Maranhão",
+            "sigla": "MA",
+            "total_cursos": 10,
+            "total_registros": 1241,
           },
           {
             "co_regiao": 1,
             "co_uf": 15,
-            "desvio_padrao": 7.269100081389989,
-            "desvio_padrao_ce_curso_ano": 7.261384961744353,
-            "desvio_padrao_fg_curso_ano": 7.552875176010386,
-            "desvio_padrao_ger_curso_ano": 6.435265835813208,
-            "media_geral": 51.639330830280834,
-            "media_geral_ce": 26.7397884004884,
-            "media_geral_ger": 32.966666117216114,
+            "cursos_ano_com_nota": 34,
+            "desvio_padrao": 7.552875176010389,
+            "desvio_padrao_ce_curso_ano": 7.261384961744354,
+            "desvio_padrao_fg_curso_ano": 7.552875176010389,
+            "desvio_padrao_ger_curso_ano": 6.435265835813209,
+            "media_geral": 52.28285,
+            "media_geral_ce": 27.75179117647059,
+            "media_geral_ger": 33.887261764705876,
             "media_max": 66.8881,
             "media_min": 32.1739,
             "nome": "Pará",
@@ -3747,31 +3720,69 @@ exports[`ENADE-Time: caracterização > enade uf: texto, cabeçalho, campos, lin
           },
           {
             "co_regiao": 1,
-            "co_uf": 16,
-            "desvio_padrao": 6.141302521795174,
-            "desvio_padrao_ce_curso_ano": 5.762882233289337,
-            "desvio_padrao_fg_curso_ano": 8.483606338080747,
-            "desvio_padrao_ger_curso_ano": 5.217299504122249,
-            "media_geral": 48.06971418685121,
-            "media_geral_ce": 27.145168512110725,
-            "media_geral_ger": 32.37814705882353,
-            "media_max": 54.0582,
-            "media_min": 27.9,
-            "nome": "Amapá",
-            "sigla": "AP",
-            "total_cursos": 5,
-            "total_registros": 289,
+            "co_uf": 13,
+            "cursos_ano_com_nota": 44,
+            "desvio_padrao": 8.488515325737794,
+            "desvio_padrao_ce_curso_ano": 9.375540081779441,
+            "desvio_padrao_fg_curso_ano": 8.488515325737794,
+            "desvio_padrao_ger_curso_ano": 8.10928614127391,
+            "media_geral": 48.40952272727272,
+            "media_geral_ce": 28.660077272727275,
+            "media_geral_ger": 33.60421818181818,
+            "media_max": 66.4652,
+            "media_min": 29.8571,
+            "nome": "Amazonas",
+            "sigla": "AM",
+            "total_cursos": 14,
+            "total_registros": 2035,
+          },
+          {
+            "co_regiao": 1,
+            "co_uf": 17,
+            "cursos_ano_com_nota": 24,
+            "desvio_padrao": 11.153486729659727,
+            "desvio_padrao_ce_curso_ano": 6.860695978594774,
+            "desvio_padrao_fg_curso_ano": 11.153486729659727,
+            "desvio_padrao_ger_curso_ano": 7.146700556108223,
+            "media_geral": 48.2858,
+            "media_geral_ce": 28.4586125,
+            "media_geral_ger": 33.42382916666667,
+            "media_max": 79.2,
+            "media_min": 26.8167,
+            "nome": "Tocantins",
+            "sigla": "TO",
+            "total_cursos": 8,
+            "total_registros": 904,
+          },
+          {
+            "co_regiao": 2,
+            "co_uf": 22,
+            "cursos_ano_com_nota": 47,
+            "desvio_padrao": 11.415930700993632,
+            "desvio_padrao_ce_curso_ano": 8.922407393346775,
+            "desvio_padrao_fg_curso_ano": 11.415930700993632,
+            "desvio_padrao_ger_curso_ano": 7.898650850402743,
+            "media_geral": 49.4639574468085,
+            "media_geral_ce": 26.64586170212767,
+            "media_geral_ger": 32.36223191489361,
+            "media_max": 70.3125,
+            "media_min": 4.0556,
+            "nome": "Piauí",
+            "sigla": "PI",
+            "total_cursos": 20,
+            "total_registros": 1520,
           },
           {
             "co_regiao": 1,
             "co_uf": 14,
-            "desvio_padrao": 8.000841895963989,
-            "desvio_padrao_ce_curso_ano": 8.068579208714983,
+            "cursos_ano_com_nota": 13,
+            "desvio_padrao": 9.2353929672407,
+            "desvio_padrao_ce_curso_ano": 8.06857920871498,
             "desvio_padrao_fg_curso_ano": 9.2353929672407,
-            "desvio_padrao_ger_curso_ano": 7.031596169616407,
-            "media_geral": 47.1398845659164,
-            "media_geral_ce": 25.89952122186495,
-            "media_geral_ger": 31.213607395498393,
+            "desvio_padrao_ger_curso_ano": 7.0315961696164075,
+            "media_geral": 47.190953846153846,
+            "media_geral_ce": 26.348530769230763,
+            "media_geral_ger": 31.565338461538467,
             "media_max": 63.495,
             "media_min": 27.3333,
             "nome": "Roraima",
@@ -3782,13 +3793,14 @@ exports[`ENADE-Time: caracterização > enade uf: texto, cabeçalho, campos, lin
           {
             "co_regiao": 1,
             "co_uf": 12,
-            "desvio_padrao": 9.62050766581359,
+            "cursos_ano_com_nota": 5,
+            "desvio_padrao": 10.632300501913967,
             "desvio_padrao_ce_curso_ano": 6.44871160891848,
-            "desvio_padrao_fg_curso_ano": 10.63230050191397,
+            "desvio_padrao_fg_curso_ano": 10.632300501913967,
             "desvio_padrao_ger_curso_ano": 6.80320014427034,
-            "media_geral": 49.637591749174916,
-            "media_geral_ce": 24.857488448844883,
-            "media_geral_ger": 31.045754455445543,
+            "media_geral": 50.19504,
+            "media_geral_ce": 24.084699999999998,
+            "media_geral_ger": 30.607439999999997,
             "media_max": 62.8128,
             "media_min": 34.5909,
             "nome": "Acre",
@@ -3798,14 +3810,33 @@ exports[`ENADE-Time: caracterização > enade uf: texto, cabeçalho, campos, lin
           },
           {
             "co_regiao": 1,
+            "co_uf": 16,
+            "cursos_ano_com_nota": 7,
+            "desvio_padrao": 8.483606338080747,
+            "desvio_padrao_ce_curso_ano": 5.762882233289337,
+            "desvio_padrao_fg_curso_ano": 8.483606338080747,
+            "desvio_padrao_ger_curso_ano": 5.21729950412225,
+            "media_geral": 43.58724285714286,
+            "media_geral_ce": 26.094214285714287,
+            "media_geral_ger": 30.472428571428566,
+            "media_max": 54.0582,
+            "media_min": 27.9,
+            "nome": "Amapá",
+            "sigla": "AP",
+            "total_cursos": 5,
+            "total_registros": 289,
+          },
+          {
+            "co_regiao": 1,
             "co_uf": 11,
-            "desvio_padrao": 7.39271496452876,
-            "desvio_padrao_ce_curso_ano": 5.603223423256981,
-            "desvio_padrao_fg_curso_ano": 8.525436160679671,
-            "desvio_padrao_ger_curso_ano": 5.117417218498718,
-            "media_geral": 49.64706801152738,
-            "media_geral_ce": 24.447962824207494,
-            "media_geral_ger": 30.76228371757925,
+            "cursos_ano_com_nota": 19,
+            "desvio_padrao": 8.525436160679675,
+            "desvio_padrao_ce_curso_ano": 5.60322342325698,
+            "desvio_padrao_fg_curso_ano": 8.525436160679675,
+            "desvio_padrao_ger_curso_ano": 5.117417218498716,
+            "media_geral": 49.12957368421053,
+            "media_geral_ce": 24.220273684210525,
+            "media_geral_ger": 30.459947368421055,
             "media_max": 60.7273,
             "media_min": 30,
             "nome": "Rondônia",
@@ -3884,7 +3915,7 @@ exports[`ENADE-Time: caracterização > enade uf: texto, cabeçalho, campos, lin
     "/enade-time/enade/comparar",
     "/enade-time/enade/registros",
   ],
-  "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosFiltrosAnoTodos200520082011201420172021RegiãoTodasNorteNordesteUFTodasAC — AcreAM — AmazonasAP — AmapáPA — ParáRO — RondôniaRR — RoraimaTO — TocantinsAL — AlagoasBA — BahiaCE — CearáMA — MaranhãoPB — ParaíbaPE — PernambucoPI — PiauíRN — Rio Grande do NorteSE — SergipeGrupo (curso)Todos40 — Ciência da Computação (código 2005–2008)4004 — Ciência da Computação (código 2011+)ModalidadeTodasEADPresencialCategoria Adm.TodasPública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialOrg. AcadêmicaTodasUniversidadeCentro UniversitárioFaculdadeIF e CEFETCentro de Educação TecnológicaFaculdade IntegradaCód. IESCancelarAplicarMédia Nota Geral por UFRanking horizontal de médias da Nota Geral (NT GER) por unidade federativa (escala 0–100). Use o filtro de região para focar.Detalhamento por UFUFNomeRegiãoRegistrosMédia FGMínima FGMáxima FGDesvio FGMédia CEDesvio CEMédia GERDesvio GERACAcre130349,6434,5962,8110,6324,866,4531,056,80AMAmazonas12.03547,7529,8666,478,4928,639,3833,428,11APAmapá128948,0727,9054,068,4827,155,7632,385,22PAPará11.76351,6432,1766,897,5526,747,2632,976,44RORondônia169449,6530,0060,738,5324,455,6030,765,12RRRoraima131147,1427,3363,509,2425,908,0731,217,03TOTocantins190448,5126,8279,2011,1527,836,8633,017,15ALAlagoas21.25644,8731,5564,4310,3129,129,7033,069,15BABahia24.33052,4811,1971,109,1829,948,9635,588,11CECeará22.92749,7332,9070,328,8032,849,9737,078,27MAMaranhão21.24151,2129,1963,618,0128,958,0634,536,54PBParaíba21.78352,0331,2070,2910,0134,4910,4838,888,83PEPernambuco23.75450,5528,7675,8410,7932,919,9237,338,84PIPiauí21.52050,884,0670,3111,4228,458,9234,067,90RNRio Grande do Norte21.17953,4935,7065,417,5030,389,9236,178,27SESergipe267849,7139,8762,717,2735,537,8239,086,64Médias por inscrição (cada curso pesa pelo número de inscritos). Desvios-padrão calculados entre as médias de curso (uma observação por curso-ano); sem filtro de ano, reúnem edições que não são diretamente comparáveis.Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
+  "texto": "Home/Subprojetos/ENADE-Time/Análises ENADEENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEAnálises ENADEIndicadores agregados dos microdados ENADE para cursos de Computação no Norte e Nordeste (2005–2021). Use os filtros abaixo para refinar a análise.Por AnoPor RegiãoPor UFRanking IESCompararRegistrosFiltrosAnoTodos200520082011201420172021RegiãoTodasNorteNordesteUFTodasAC — AcreAM — AmazonasAP — AmapáPA — ParáRO — RondôniaRR — RoraimaTO — TocantinsAL — AlagoasBA — BahiaCE — CearáMA — MaranhãoPB — ParaíbaPE — PernambucoPI — PiauíRN — Rio Grande do NorteSE — SergipeGrupo (curso)Todos40 — Computação, área inteira (2005 e 2008)4004 — Computação, bacharelado (2011 em diante)ModalidadeTodasEADPresencialCategoria Adm.TodasPública FederalPública EstadualPública MunicipalPrivada com fins lucrativosPrivada sem fins lucrativosEspecialOrg. AcadêmicaTodasUniversidadeCentro UniversitárioFaculdadeIF e CEFETCentro de Educação TecnológicaFaculdade IntegradaCód. IESCancelarAplicarMédia Nota Geral por UFRanking horizontal de médias da Nota Geral (NT GER) por unidade federativa (escala 0–100). Use o filtro de região para focar.Detalhamento por UFUFNomeRegiãoRegistrosCursos-anoMédia FGMínima FGMáxima FGDesvio FGMédia CEDesvio CEMédia GERDesvio GERACAcre1303550,2034,5962,8110,6324,086,4530,616,80AMAmazonas12.0354448,4129,8666,478,4928,669,3833,608,11APAmapá1289743,5927,9054,068,4826,095,7630,475,22PAPará11.7633452,2832,1766,897,5527,757,2633,896,44RORondônia16941949,1330,0060,738,5324,225,6030,465,12RRRoraima13111347,1927,3363,509,2426,358,0731,577,03TOTocantins19042448,2926,8279,2011,1528,466,8633,427,15ALAlagoas21.2562647,7931,5564,4310,3130,569,7034,889,15BABahia24.3309552,0011,1971,109,1829,958,9635,468,11CECeará22.9276750,1132,9070,328,8033,479,9737,648,27MAMaranhão21.2412650,6429,1963,618,0129,308,0634,646,54PBParaíba21.7833651,4231,2070,2910,0132,6210,4837,338,83PEPernambuco23.7547051,7428,7675,8410,7932,039,9236,978,84PIPiauí21.5204749,464,0670,3111,4226,658,9232,367,90RNRio Grande do Norte21.1793952,6535,7065,417,5031,109,9236,498,27SESergipe26781650,1539,8762,717,2734,777,8238,626,64Médias simples e desvios-padrão entre os cursos-ano com nota (uma observação por curso em cada edição, sem ponderar pelo número de inscritos). Sem filtro de ano, reúnem edições que não são diretamente comparáveis.Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
 }
 `;
 
@@ -4087,7 +4118,7 @@ exports[`ENADE-Time: caracterização > sobre: texto, cabeçalho, campos, links,
     "/",
     "/enade-time",
   ],
-  "texto": "Home/Subprojetos/ENADE-Time/SobreENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NESobre o projetoENADE-Time Distribuído — Sistema Paralelo de Análise Longitudinal dos Microdados do ENADE. Projeto acadêmico de Sistemas Paralelos e Distribuídos.EscopoRecorte definido para tornar o experimento tratávelCursos: Computação (CO_GRUPO ∈ {40, 4004}). São dois códigos para o mesmo curso: o INEP usou 40 nas edições de 2005 e 2008 e passou a 4004 a partir de 2011.Regiões: Norte e Nordeste (CO_REGIAO_CURSO ∈ {1, 2}).Edições do ENADE: 2005, 2008, 2011, 2014, 2017, 2021 (ciclos trienais; 2021 é reaplicação pós-pandemia).Total processado: 24.967 inscrições consolidadas na tabela fato — 582 cursos-ano, que é a unidade analítica (as linhas replicadas funcionam como peso por matrícula nas médias).ArquiteturaCamadas independentes, integradas via PostgreSQLBanco de dadosPostgreSQL 16 (Docker) local, o instrumento de medição do experimento: schema dimensional (fato + dimensões) e views agregadas. A publicação dos resultados no Supabase do ecossistema é uma etapa separada.ETL paraleloPython (pandas + ProcessPoolExecutor). Workers puros processando ano-a-ano; a ordem de submissão (crescente ou LPT) é uma variável do experimento, porque o executor entrega cada ano ao primeiro worker livre.API read-onlyFastAPI + psycopg2 (enade_time/ no EnadeX, rotas em /api/enade-time), pool de conexões preguiçoso, sem ORM. Quando o banco está fora, responde 503 em vez de derrubar a API. Em produção, site e API ficam na mesma origem (enadex.org), atrás de uma borda nginx com cache.DashboardNext.js 16 (App Router) no frontend do EnadeX, com TanStack Query e Recharts, consumindo a API HTTP do ENADE-Time. A SPA original em Vite fica preservada como artefato do TCC.Metodologia do benchmark (campanha v2)Métricas-padrão de paralelismo, pareadas por suíteUma campanha tem várias suítes; cada suíte roda um sequencial e, em seguida, as configurações paralelas (2, 3, 4 e 6 workers, em duas ordens de submissão). Cada paralela é comparada com o sequencial da própria suíte — definição única, em SQL (v_benchmark_metricas); o dashboard mostra a mediana por configuração com mínimo e máximo entre suítes. As métricas são:SpeedupS(p) = T(1) / T(p) — quantas vezes mais rápido que o sequencial.EficiênciaE(p) = S(p) / p — fração do speedup ideal alcançada.ThroughputLinhas processadas por segundo de processamento.Condições declaradasMáquina com núcleos físicos e lógicos registrados, passada de aquecimento descartada (cache quente declarado), CPU ociosa medida antes de começar, CPU média e bytes lidos do disco por execução; sempre fora do OneDrive.Fases do projetoEstado atual e roadmapFase 1 (concluída): ETL inicial e schema PostgreSQL.Fase 2 (concluída): Benchmark sequencial vs. paralelo (primeiras rodadas com 2 e 4 workers).Fase 3 (concluída): API FastAPI read-only para consumo pelo dashboard.Fase 4 (concluída): Dashboard React/Vite, agora portado para o Next.js do EnadeX.Fase 5 (concluída): Empacotamento e documentação — Dockerfile da API e serviço opcional no docker-compose.Fase 6 (atual): Benchmark v2 — correção do baseline do comparativo (pareamento por suíte), ordem de submissão como variável, campanha oficial com repetições e instrumentação — e migração para o ecossistema EnadeX (enade_time/).Projeto acadêmico — sem fins comerciais.Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
+  "texto": "Home/Subprojetos/ENADE-Time/SobreENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NESobre o projetoENADE-Time: consolidação histórica e análise de escalabilidade no processamento paralelo de microdados do ENADE. Trabalho de Conclusão de Curso em Engenharia de Software (CEULP/ULBRA), com o experimento iniciado na disciplina de Sistemas Paralelos e Distribuídos.EscopoRecorte definido para tornar o experimento tratávelCursos: Computação, CO_GRUPO 40 em 2005 e 2008 e 4004 a partir de 2011. Os dois códigos não cobrem os mesmos cursos: o 40 reúne toda a área, inclusive Sistemas de Informação e Engenharia da Computação, e o 4004, só o bacharelado em Computação.Regiões: Norte e Nordeste (CO_REGIAO_CURSO ∈ {1, 2}).Edições do ENADE: 2005, 2008, 2011, 2014, 2017 e 2021 (ciclos trienais; a aplicação prevista para 2020 foi adiada para 2021).Total processado: 24.967 inscrições consolidadas na tabela fato — 582 cursos-ano, que é a unidade analítica: nas médias, cada curso conta uma vez por edição, seja qual for o número de inscritos.Cautela: as edições não são diretamente comparáveis entre si. A prova muda de uma para outra, e em 2005 e 2008 a base (v1.1) mistura ingressantes e concluintes, o que rebaixa as médias dessas edições.ArquiteturaCamadas independentes, integradas via PostgreSQLBanco de dadosPostgreSQL 16 (Docker) local, o instrumento de medição do experimento: schema dimensional (fato + dimensões) e views agregadas. A publicação dos resultados no Supabase do ecossistema é uma etapa separada.ETL paraleloPython (pandas + ProcessPoolExecutor). Workers puros processando ano-a-ano; a ordem de submissão (crescente ou LPT) é uma variável do experimento, porque o executor entrega cada ano ao primeiro worker livre.API read-onlyFastAPI + psycopg2 (enade_time/ no EnadeX, rotas em /api/enade-time), pool de conexões preguiçoso, sem ORM. Quando o banco está fora, responde 503 em vez de derrubar a API. Em produção, site e API ficam na mesma origem (enadex.org), atrás de uma borda nginx com cache.DashboardNext.js 16 (App Router) no frontend do EnadeX, com TanStack Query e Recharts, consumindo a API HTTP do ENADE-Time. A SPA original em Vite fica preservada como artefato do TCC.Metodologia do benchmark (campanha v2)Métricas-padrão de paralelismo, pareadas por suíteUma campanha tem várias suítes; cada suíte roda um sequencial e, em seguida, as configurações paralelas (2, 3, 4 e 6 workers, em duas ordens de submissão). Cada paralela é comparada com o sequencial da própria suíte — definição única, em SQL (v_enade_time_benchmark_metricas); o dashboard mostra a mediana por configuração com mínimo e máximo entre suítes. As métricas são:SpeedupS(p) = T(1) / T(p) — quantas vezes mais rápido que o sequencial.EficiênciaE(p) = S(p) / p — fração do speedup ideal alcançada.ThroughputLinhas processadas por segundo de processamento.Condições declaradasMáquina com núcleos físicos e lógicos registrados, passada de aquecimento descartada (cache quente declarado), carga de fundo da CPU medida antes de começar, CPU média e bytes lidos do disco por execução; sempre fora do OneDrive.Fases do projetoEstado atual e roadmapFase 1 (concluída): ETL inicial e schema PostgreSQL.Fase 2 (concluída): Benchmark sequencial vs. paralelo (primeiras rodadas com 2 e 4 workers).Fase 3 (concluída): API FastAPI read-only para consumo pelo dashboard.Fase 4 (concluída): Dashboard React/Vite, agora portado para o Next.js do EnadeX.Fase 5 (concluída): Empacotamento e documentação — Dockerfile da API e serviço opcional no docker-compose.Fase 6 (concluída): Benchmark v2 — correção do baseline do comparativo (pareamento por suíte), ordem de submissão como variável, campanha oficial com repetições e instrumentação — e migração para o ecossistema EnadeX (enade_time/), em produção em enadex.org desde 05/11/2026.Próximo passo (proposto, não implementado): versão v1.2 da base, só com concluintes em 2005 e 2008.Projeto acadêmico — sem fins comerciais.Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
 }
 `;
 
@@ -4916,7 +4947,7 @@ exports[`ENADE-Time: caracterização > spd comparativo: texto, cabeçalho, camp
     "/enade-time/spd/metricas",
     "/enade-time/spd/carga",
   ],
-  "texto": "Home/Subprojetos/ENADE-Time/Benchmark SPDENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEBenchmark SPDResultados do experimento de processamento paralelo dos microdados ENADE. Comparação entre execução sequencial e paralela (2, 3, 4 e 6 workers, em duas ordens de submissão).ComparativoExecuçõesMétricasCusto de publicaçãoMelhor configuração: 8 workers · LPTSpeedup mediano de 4,5280× em relação ao baseline sequencial (mediana 48,00 s), com eficiência de 56,60% — 5 suítes.Condições de medição. CPU de teste 8 núcleos — 4 núcleos físicos / 8 lógicos; cache de páginas quente (passada de aquecimento descartada antes da campanha); campanha campanha, 5 suítes. Cada execução paralela é comparada com o sequencial da própria suíte (definição única em v_benchmark_metricas).Tempo total de execuçãoMediana por configuração; barra de erro = mín–máx entre suítes (menor é melhor).SpeedupS(p) = T(1) / T(p), pareado por suíte. Linha vermelha marca o limiar sem ganho (1×).EficiênciaE(p) = S(p) / p. Linha verde marca o ideal (100%); uma linha por ordem de submissão.ThroughputLinhas processadas por segundo — mediana por configuração (maior é melhor).Interpretação desta campanhaA melhor configuração desta campanha foi 8 workers (submissão LPT), com speedup mediano de 4,5280× (mín–máx 4,3020× – 4,7090×) e eficiência de 56,60% sobre 5 suítes.O ganho ainda crescia no maior número de workers testado (8), ou seja, o ponto de saturação não foi atingido dentro da faixa medida. Note que 8 workers já ultrapassa os 4 núcleos físicos desta máquina — parte dos processos roda em hyperthreads, e o teto de granularidade (6 unidades de trabalho) não cresce mais a partir de 6.Duas ordens de submissão foram medidas: LPT (anos em ordem decrescente de tempo, Graham 1969) e crescente (ordem histórica do script). O executor entrega cada ano ao primeiro worker livre, então a ordem muda o makespan mesmo sem tocar no código dos workers — a diferença entre as duas linhas é perda de escalonamento, não de contenção.Eficiência abaixo de 100% indica tempo não paralelizável. Estimativa da fração sequencial (métrica de Karp–Flatt) por configuração — ela embute granularidade, escalonamento, contenção e overhead, não uma seção serial do código:2w · crescente — 26,40 s (mediana de 5), speedup 1,8180×, eficiência 90,90% · fração sequencial estimada 10,01%2w · LPT — 25,10 s (mediana de 5), speedup 1,9120×, eficiência 95,60% · fração sequencial estimada 4,60%4w · crescente — 15,20 s (mediana de 5), speedup 3,1580×, eficiência 78,90% · fração sequencial estimada 8,89%4w · LPT — 13,90 s (mediana de 5), speedup 3,4530×, eficiência 86,30% · fração sequencial estimada 5,28%8w · crescente — 11,80 s (mediana de 5), speedup 4,0680×, eficiência 50,80% · fração sequencial estimada 13,81%8w · LPT — 10,60 s (mediana de 5), speedup 4,5280×, eficiência 56,60% · fração sequencial estimada 10,95%Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
+  "texto": "Home/Subprojetos/ENADE-Time/Benchmark SPDENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEBenchmark SPDResultados do experimento de processamento paralelo dos microdados ENADE. Comparação entre execução sequencial e paralela (2, 3, 4 e 6 workers, em duas ordens de submissão).ComparativoExecuçõesMétricasCusto de publicaçãoMelhor configuração: 8 workers · LPTSpeedup mediano de 4,5280× em relação ao baseline sequencial (mediana 48,00 s), com eficiência de 56,60% — 5 suítes.Condições de medição. CPU de teste 8 núcleos — 4 núcleos físicos / 8 lógicos; cache de páginas quente (passada de aquecimento descartada antes da campanha); campanha campanha, 5 suítes. Cada execução paralela é comparada com o sequencial da própria suíte (definição única em v_enade_time_benchmark_metricas).Tempo total de execuçãoMediana por configuração; barra de erro = mín–máx entre suítes (menor é melhor).SpeedupS(p) = T(1) / T(p), pareado por suíte. Linha vermelha marca o limiar sem ganho (1×).EficiênciaE(p) = S(p) / p. Linha verde marca o ideal (100%); uma linha por ordem de submissão.ThroughputLinhas processadas por segundo — mediana por configuração (maior é melhor).Interpretação desta campanhaA melhor configuração desta campanha foi 8 workers (submissão LPT), com speedup mediano de 4,5280× (mín–máx 4,3020× – 4,7090×) e eficiência de 56,60% sobre 5 suítes.O ganho ainda crescia no maior número de workers testado (8), ou seja, o ponto de saturação não foi atingido dentro da faixa medida. Note que 8 workers já ultrapassa os 4 núcleos físicos desta máquina — parte dos processos roda em hyperthreads, e o teto de granularidade (6 unidades de trabalho) não cresce mais a partir de 6.Duas ordens de submissão foram medidas: LPT (anos em ordem decrescente de tempo, Graham 1969) e crescente (ordem histórica do script). O executor entrega cada ano ao primeiro worker livre, então a ordem só muda o teto de escalonamento quando há mais anos do que workers. A partir de um worker por ano, o teto é o mesmo nas duas ordens, e a diferença entre as linhas vem da contenção e da variação entre execuções.Eficiência abaixo de 100% é perda em relação ao speedup ideal. A métrica de Karp–Flatt (fração sequencial estimada) resume essa perda por configuração. Ela embute granularidade, escalonamento, contenção e overhead e não mede uma seção serial do código:2w · crescente — 26,40 s (mediana de 5), speedup 1,8180×, eficiência 90,90% · fração sequencial estimada 10,01%2w · LPT — 25,10 s (mediana de 5), speedup 1,9120×, eficiência 95,60% · fração sequencial estimada 4,60%4w · crescente — 15,20 s (mediana de 5), speedup 3,1580×, eficiência 78,90% · fração sequencial estimada 8,89%4w · LPT — 13,90 s (mediana de 5), speedup 3,4530×, eficiência 86,30% · fração sequencial estimada 5,28%8w · crescente — 11,80 s (mediana de 5), speedup 4,0680×, eficiência 50,80% · fração sequencial estimada 13,81%8w · LPT — 10,60 s (mediana de 5), speedup 4,5280×, eficiência 56,60% · fração sequencial estimada 10,95%Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
 }
 `;
 
@@ -5468,7 +5499,7 @@ exports[`ENADE-Time: caracterização > spd métricas: texto, cabeçalho, campos
     "/enade-time/spd/metricas",
     "/enade-time/spd/carga",
   ],
-  "texto": "Home/Subprojetos/ENADE-Time/Benchmark SPDENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEBenchmark SPDResultados do experimento de processamento paralelo dos microdados ENADE. Comparação entre execução sequencial e paralela (2, 3, 4 e 6 workers, em duas ordens de submissão).ComparativoExecuçõesMétricasCusto de publicaçãoMétricas detalhadas (view v_benchmark_metricas)Uma linha por execução paralela. Speedup e eficiência são calculados na view — definição única do sistema — pareando cada paralela com o sequencial da própria suíte (badge 'mesma suíte'); execuções antigas, anteriores ao conceito de suíte, usam o sequencial imediatamente anterior no tempo (badge 'temporal'). A coluna Baseline mostra qual execução sequencial foi usada.Mostrar execuções ocultasExec. IDInícioWorkersOrdemBaselinePareamentoTempo Seq.Tempo Par.SpeedupEficiênciaThr. Seq.Thr. Par.Suíte210/10/2026, 14:11:002crescente#1mesma suíte48,00 s26,40 s1,8180×90,90%520,10 linhas/s945,70 linhas/ssuite-te310/10/2026, 14:12:004crescente#1mesma suíte48,00 s15,20 s3,1580×78,90%520,10 linhas/s1.642,60 linhas/ssuite-te410/10/2026, 14:13:008crescente#1mesma suíte48,00 s11,80 s4,0680×50,80%520,10 linhas/s2.115,80 linhas/ssuite-te510/10/2026, 14:14:002LPT#1mesma suíte48,00 s25,10 s1,9120×95,60%520,10 linhas/s994,70 linhas/ssuite-te610/10/2026, 14:15:004LPT#1mesma suíte48,00 s13,90 s3,4530×86,30%520,10 linhas/s1.796,20 linhas/ssuite-te710/10/2026, 14:16:008LPT#1mesma suíte48,00 s10,60 s4,5280×56,60%520,10 linhas/s2.355,40 linhas/ssuite-teSubprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
+  "texto": "Home/Subprojetos/ENADE-Time/Benchmark SPDENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEBenchmark SPDResultados do experimento de processamento paralelo dos microdados ENADE. Comparação entre execução sequencial e paralela (2, 3, 4 e 6 workers, em duas ordens de submissão).ComparativoExecuçõesMétricasCusto de publicaçãoMétricas detalhadasUma linha por execução paralela. Speedup e eficiência são calculados na view v_enade_time_benchmark_metricas — definição única do sistema — pareando cada paralela com o sequencial da própria suíte (badge 'mesma suíte'); execuções antigas, anteriores ao conceito de suíte, usam o sequencial imediatamente anterior no tempo (badge 'temporal'). A coluna Baseline mostra qual execução sequencial foi usada.Mostrar execuções ocultasExec. IDInícioWorkersOrdemBaselinePareamentoTempo Seq.Tempo Par.SpeedupEficiênciaThr. Seq.Thr. Par.Suíte210/10/2026, 14:11:002crescente#1mesma suíte48,00 s26,40 s1,8180×90,90%520,10 linhas/s945,70 linhas/ssuite-te310/10/2026, 14:12:004crescente#1mesma suíte48,00 s15,20 s3,1580×78,90%520,10 linhas/s1.642,60 linhas/ssuite-te410/10/2026, 14:13:008crescente#1mesma suíte48,00 s11,80 s4,0680×50,80%520,10 linhas/s2.115,80 linhas/ssuite-te510/10/2026, 14:14:002LPT#1mesma suíte48,00 s25,10 s1,9120×95,60%520,10 linhas/s994,70 linhas/ssuite-te610/10/2026, 14:15:004LPT#1mesma suíte48,00 s13,90 s3,4530×86,30%520,10 linhas/s1.796,20 linhas/ssuite-te710/10/2026, 14:16:008LPT#1mesma suíte48,00 s10,60 s4,5280×56,60%520,10 linhas/s2.355,40 linhas/ssuite-teSubprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
 }
 `;
 
@@ -5621,6 +5652,6 @@ exports[`ENADE-Time: caracterização > visão geral: texto, cabeçalho, campos,
     "/",
     "/enade-time/spd/comparativo",
   ],
-  "texto": "Home/Subprojetos/ENADE-TimeENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEVisão geralIndicadores principais do projeto: cobertura dos microdados ENADE (Norte e Nordeste, Computação) e resultados do experimento de processamento paralelo.Microdados ENADETotal de registros24.967inscrições (582 cursos-ano)Anos analisados6edições ENADE2005 a 2021Regiões cobertas2Norte + NordesteUFs cobertas16estadosProcessamento paralelo (SPD)Tempo sequencial (baseline)48,00 smediana de 5 suítesMelhor speedup4,5280×8 workers · LPT · mediana de 5 suítesMelhor eficiência95,60%2 workers · LPT · mediana de 5 suítesThroughput máximo2.355,40linhas/s8 workers · LPT · mediana de 5 suítesMelhor configuração da campanha oficial: 8 workers · LPTNa campanha oficial carregada no banco, a configuração com 8 workers obteve o melhor desempenho: speedup mediano de 4,5280× e eficiência de 56,60% (5 suítes, cada paralela pareada com o sequencial da própria suíte). A melhor configuração depende da máquina (núcleos físicos, cache, ordem de submissão). Consulte Benchmark · Comparativo para ver os resultados carregados no banco.Status dos dados carregadosCarregamento direto da API, por edição do ENADE.Edição 20055.748 reg.média 55,38Edição 20088.740 reg.média 47,95Edição 20112.463 reg.média 50,69Edição 20142.388 reg.média 59,61Edição 20172.537 reg.média 53,33Edição 20213.091 reg.média 38,17Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
+  "texto": "Home/Subprojetos/ENADE-TimeENADE-TimeAnálise longitudinalSéries históricas do ENADE para cursos de Computação no Norte e Nordeste e o experimento de processamento paralelo (SPD) sobre os microdados.Período: 2005–2021 · Computação N/NEVisão geralIndicadores principais do projeto: cobertura dos microdados ENADE (Norte e Nordeste, Computação) e resultados do experimento de processamento paralelo.Microdados ENADETotal de registros24.967inscrições (582 cursos-ano)Anos analisados6edições ENADE2005 a 2021Regiões cobertas2Norte + NordesteUFs cobertas16estadosProcessamento paralelo (SPD)Tempo sequencial (baseline)48,00 smediana de 5 suítesMelhor speedup4,5280×8 workers · LPT · mediana de 5 suítesMelhor eficiência95,60%2 workers · LPT · mediana de 5 suítesThroughput máximo2.355,40linhas/s8 workers · LPT · mediana de 5 suítesMelhor configuração da campanha oficial: 8 workers · LPTNa campanha oficial carregada no banco, a configuração com 8 workers obteve o melhor desempenho: speedup mediano de 4,5280× e eficiência de 56,60% (5 suítes, cada paralela pareada com o sequencial da própria suíte). A melhor configuração depende da máquina (núcleos físicos, cache, ordem de submissão). Consulte Benchmark · Comparativo para ver os resultados carregados no banco.Status dos dados carregadosDireto da API, por edição do ENADE: inscrições e média da Nota Geral (NT GER) entre os cursos.Edição 20055.748 reg.NT GER 33,11Edição 20088.740 reg.NT GER 31,48Edição 20112.463 reg.NT GER 32,48Edição 20142.388 reg.NT GER 43,59Edição 20172.537 reg.NT GER 40,97Edição 20213.091 reg.NT GER 36,19Subprojeto do ecossistema EnadeX · dados INEP/ENADE 2005–2021 (Norte e Nordeste, Computação)",
 }
 `;

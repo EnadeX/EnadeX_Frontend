@@ -14,6 +14,9 @@ export function RankingIES({ items }: { items: ResumoIES[] }) {
             <th className={`${th} text-right`}>Org. Acad.</th>
             <th className={`${th} text-right`}>UF (cód.)</th>
             <th className={`${th} text-right`}>Registros</th>
+            <th className={`${th} text-right`} title="Cursos-ano com nota geral válida: n da média">
+              Cursos-ano
+            </th>
             <th className={`${th} text-right`}>Média FG</th>
             <th className={`${th} text-right`}>Média CE</th>
             <th className={`${th} text-right`}>Média GER</th>
@@ -28,6 +31,7 @@ export function RankingIES({ items }: { items: ResumoIES[] }) {
               <td className={`${td} text-right`}>{r.co_orgacad}</td>
               <td className={`${td} text-right`}>{r.co_uf_curso}</td>
               <td className={`${td} text-right`}>{formatInt(r.total_registros)}</td>
+              <td className={`${td} text-right`}>{formatInt(r.cursos_ano_com_nota)}</td>
               <td className={`${td} text-right`}>{formatDecimal(r.media_geral, 2)}</td>
               <td className={`${td} text-right`}>{formatDecimal(r.media_geral_ce, 2)}</td>
               <td className={`${td} text-right font-medium`}>

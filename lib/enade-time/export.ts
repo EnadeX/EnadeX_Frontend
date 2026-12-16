@@ -46,10 +46,10 @@ function num(v: number | null | undefined): string {
 
 // ---------------------------------------------------------------------------
 // 1) Exportar a série temporal comparativa em CSV (formato longo)
-//    Colunas: ano;grupo;media_nt_ger;n_registros
+//    Média simples entre os cursos-ano; n_cursos_com_nota é o n dela.
 // ---------------------------------------------------------------------------
 export function exportarSerieCSV(dados: DadosComparacao): void {
-  const linhas: string[] = ['ano;grupo;media_nt_ger;n_registros;n_cursos']
+  const linhas: string[] = ['ano;grupo;media_nt_ger;n_registros;n_cursos;n_cursos_com_nota']
   for (const g of [dados.grupoA, dados.grupoB]) {
     for (const ponto of g.serie) {
       linhas.push(
@@ -59,6 +59,7 @@ export function exportarSerieCSV(dados: DadosComparacao): void {
           num(ponto.media_geral_ger),
           ponto.total_registros,
           num(ponto.total_cursos),
+          num(ponto.cursos_ano_com_nota),
         ].join(';'),
       )
     }
@@ -124,28 +125,22 @@ function fmt(v: number | null | undefined): string {
   })
 }
 
-function primeiroUltimoValido(serie: ResumoAnual[]): {
-  primeiro: ResumoAnual | null
-  ultimo: ResumoAnual | null
-} {
-  const validos = serie.filter((p) => p.media_geral_ger !== null)
-  return {
-    primeiro: validos[0] ?? null,
-    ultimo: validos[validos.length - 1] ?? null,
-  }
+/** Diferença entre as médias dos dois grupos (A − B) numa edição; null se faltar nota em algum deles. */
+function diferenca(a: ResumoAnual | undefined, b: ResumoAnual | undefined): number | null {
+  return a?.media_geral_ger != null && b?.media_geral_ger != null ? a.media_geral_ger - b.media_geral_ger : null
 }
 
-function narrativaGrupo(g: GrupoComparado): string {
-  const { primeiro, ultimo } = primeiroUltimoValido(g.serie)
-  if (!primeiro || !ultimo || primeiro === ultimo) {
-    return `- **${g.label}**: dados insuficientes para descrever tendência.`
-  }
-  const delta = (ultimo.media_geral_ger ?? 0) - (primeiro.media_geral_ger ?? 0)
-  const dir = delta > 0.5 ? 'alta' : delta < -0.5 ? 'queda' : 'estabilidade'
+// Lê os grupos um contra o outro dentro de cada edição. Nada aqui compara edições: a prova muda de uma para outra, o
+// INEP não garante a comparabilidade, e 2005 e 2008 reúnem ingressantes e toda a área (DESIGN_LOG D18 e D19).
+function leituraEntreGrupos(labelA: string, labelB: string, diferencas: number[]): string {
+  if (diferencas.length === 0) return '- Nenhuma edição tem nota nos dois grupos.'
+  const edicoes = diferencas.length === 1 ? 'Na única edição' : `Nas ${diferencas.length} edições`
+  const tamanhos = diferencas.map(Math.abs)
+  const [menor, maior] = [fmt(Math.min(...tamanhos)), fmt(Math.max(...tamanhos))]
   return (
-    `- **${g.label}**: de ${primeiro.nu_ano} (${fmt(primeiro.media_geral_ger)}) ` +
-    `a ${ultimo.nu_ano} (${fmt(ultimo.media_geral_ger)}), variação de ` +
-    `${delta >= 0 ? '+' : ''}${fmt(delta)} pontos — tendência de **${dir}**.`
+    `- ${edicoes} com nota nos dois grupos, **${labelA}** teve a maior média em ` +
+    `${diferencas.filter((d) => d > 0).length} e **${labelB}**, em ${diferencas.filter((d) => d < 0).length}. ` +
+    `A diferença foi de ${menor === maior ? menor : `${menor} a ${maior}`} pontos.`
   )
 }
 
@@ -163,8 +158,11 @@ export function gerarRelatorioMarkdown(dados: DadosComparacao): string {
   const linhasTabela = anos.map((ano) => {
     const a = idxA.get(ano)
     const b = idxB.get(ano)
-    return `| ${ano} | ${fmt(a?.media_geral_ger ?? null)} | ${a?.total_cursos ?? '—'} | ${a?.total_registros ?? '—'} | ${fmt(b?.media_geral_ger ?? null)} | ${b?.total_cursos ?? '—'} | ${b?.total_registros ?? '—'} |`
+    const grupo = (p: ResumoAnual | undefined) =>
+      `${fmt(p?.media_geral_ger ?? null)} | ${p ? tamanhoAmostra(p).n : '—'} | ${p?.total_registros ?? '—'}`
+    return `| ${ano} | ${grupo(a)} | ${grupo(b)} | ${fmt(diferenca(a, b))} |`
   })
+  const diferencas = anos.map((ano) => diferenca(idxA.get(ano), idxB.get(ano))).filter((d) => d !== null)
 
   // alerta de amostra reduzida
   const alertas: string[] = []
@@ -192,14 +190,15 @@ export function gerarRelatorioMarkdown(dados: DadosComparacao): string {
     ``,
     `## Série por ano e grupo`,
     ``,
-    `| Ano | ${dados.grupoA.label} (GER) | cursos (${dados.grupoA.label}) | inscrições (${dados.grupoA.label}) | ${dados.grupoB.label} (GER) | cursos (${dados.grupoB.label}) | inscrições (${dados.grupoB.label}) |`,
-    `|----:|---:|---:|---:|---:|---:|---:|`,
+    `| Ano | ${dados.grupoA.label} (GER) | cursos com nota (${dados.grupoA.label}) | inscrições (${dados.grupoA.label}) | ${dados.grupoB.label} (GER) | cursos com nota (${dados.grupoB.label}) | inscrições (${dados.grupoB.label}) | Δ (A − B) |`,
+    `|----:|---:|---:|---:|---:|---:|---:|---:|`,
     ...linhasTabela,
     ``,
-    `## Interpretação automática`,
+    `## Leitura automática`,
     ``,
-    narrativaGrupo(dados.grupoA),
-    narrativaGrupo(dados.grupoB),
+    leituraEntreGrupos(dados.grupoA.label, dados.grupoB.label, diferencas),
+    `- As edições não são diretamente comparáveis entre si: a prova muda de uma para outra, e 2005 e 2008 reúnem`,
+    `  ingressantes e toda a área de Computação. A série descreve cada edição e não mede evolução de desempenho.`,
     ``,
     `## Alertas de amostra reduzida`,
     ``,
@@ -209,8 +208,8 @@ export function gerarRelatorioMarkdown(dados: DadosComparacao): string {
     ``,
     `---`,
     `*Relatório automático gerado pelo dashboard ENADE-Time. Métrica: média da`,
-    `Nota Geral (NT GER) por ano e grupo. A unidade de análise é o curso (n = cursos distintos`,
-    `do grupo no ano); as inscrições entram como peso nas médias.*`,
+    `Nota Geral (NT GER) por ano e grupo, simples entre os cursos-ano do grupo com nota válida`,
+    `(uma observação por curso-ano, sem ponderar pelo número de inscritos).*`,
     ``,
   ].join('\n')
 }

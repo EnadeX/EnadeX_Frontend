@@ -113,16 +113,16 @@ function Interpretacao({
         <p className="mt-2">
           Duas ordens de submissão foram medidas: <strong className="font-medium">LPT</strong> (anos em ordem decrescente de
           tempo, Graham 1969) e <strong className="font-medium">crescente</strong> (ordem histórica do script). O executor
-          entrega cada ano ao primeiro worker livre, então a ordem muda o makespan mesmo sem tocar
-          no código dos workers — a diferença entre as duas linhas é perda de <em>escalonamento</em>
-          , não de contenção.
+          entrega cada ano ao primeiro worker livre, então a ordem só muda o teto de{' '}
+          <em>escalonamento</em> quando há mais anos do que workers. A partir de um worker por ano, o teto é o mesmo nas
+          duas ordens, e a diferença entre as linhas vem da contenção e da variação entre execuções.
         </p>
       )}
 
       <p className="mt-2">
-        Eficiência abaixo de 100% indica tempo não paralelizável. Estimativa da{' '}
-        <strong className="font-medium">fração sequencial (métrica de Karp–Flatt)</strong> por configuração — ela embute
-        granularidade, escalonamento, contenção e overhead, não uma seção serial do código:
+        Eficiência abaixo de 100% é perda em relação ao speedup ideal. A métrica de{' '}
+        <strong className="font-medium">Karp–Flatt (fração sequencial estimada)</strong> resume essa perda por configuração.
+        Ela embute granularidade, escalonamento, contenção e overhead e não mede uma seção serial do código:
       </p>
       <ul className="mt-1 list-disc space-y-0.5 pl-5">
         {[...paralelos]
@@ -215,7 +215,7 @@ export default function SpdComparativo() {
                       </>
                     )}
                     . Cada execução paralela é comparada com o sequencial da própria suíte
-                    (definição única em <code>v_benchmark_metricas</code>).
+                    (definição única em <code>v_enade_time_benchmark_metricas</code>).
                   </div>
                 </div>
               </Card>

@@ -11,6 +11,8 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import congelados from './congelados.json'
 
+// 15/12/2026: lib/enade-time/{amostra,export,types}.ts regravados para alinhar o painel ao artigo do TCC (médias simples por
+// curso-ano, n de cursos com nota e relatório exportado sem tendência entre edições).
 describe('arquivos congelados', () => {
   it.each(Object.entries(congelados))('%s não mudou', (arquivo, hash) => {
     expect(createHash('sha256').update(readFileSync(arquivo)).digest('hex')).toBe(hash)
