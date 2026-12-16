@@ -3,12 +3,12 @@ import type { ResumoAnual } from '@/lib/enade-time/types'
 
 export type UnidadeAmostra = 'cursos' | 'inscrições'
 
-// Tamanho da amostra de um grupo num ano. A unidade de análise é o curso (582 cursos-ano,
-// não 24.967 inscrições); versões antigas da API não informam cursos e caem para inscrições.
+// Tamanho da amostra de um grupo num ano: o n da média, isto é, os cursos com nota geral válida. A unidade de
+// análise é o curso (582 cursos-ano, não 24.967 inscrições). Versões antigas da API não informam esse n e caem
+// para os cursos do grupo ou, sem eles, para as inscrições.
 export function tamanhoAmostra(p: ResumoAnual): { n: number; unidade: UnidadeAmostra } {
-  return p.total_cursos !== undefined
-    ? { n: p.total_cursos, unidade: 'cursos' }
-    : { n: p.total_registros, unidade: 'inscrições' }
+  const cursos = p.cursos_ano_com_nota ?? p.total_cursos
+  return cursos !== undefined ? { n: cursos, unidade: 'cursos' } : { n: p.total_registros, unidade: 'inscrições' }
 }
 
 // "1 curso", "2 cursos", "1 inscrição", "96 inscrições".

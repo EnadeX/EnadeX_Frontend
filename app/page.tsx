@@ -55,7 +55,7 @@ const projects = [
   {
     name: 'ENADE-Time',
     eyebrow: 'Análise longitudinal',
-    description: 'Acompanha mudanças e tendências no tempo com uma visão histórica das edições harmonizadas.',
+    description: 'Reúne seis edições do ENADE de Computação numa base harmonizada e descreve as notas edição por edição.',
     tags: ['Séries históricas', '2005–2021'],
     icon: LineChart,
     accent: 'amber',

@@ -13,6 +13,7 @@ import { LoadingSpinner } from '@/app/enade-time/_components/feedback/LoadingSpi
 import { Card, CardHeader } from '@/app/enade-time/_components/ui/Card'
 import { tamanhoAmostra } from '@/lib/enade-time/amostra'
 import { LIMIAR_AMOSTRA } from '@/lib/enade-time/constants'
+import { NOTA_DA_COMPARACAO } from '@/lib/enade-time/descritiva'
 import {
   exportarGraficoSVG,
   exportarRelatorioMarkdown,
@@ -147,7 +148,7 @@ export default function EnadeComparar() {
       <Card>
         <CardHeader
           title="Comparação longitudinal entre dois grupos"
-          description="Compara a evolução da Média NT GER (Nota Geral) ao longo das edições do ENADE entre dois grupos. Padrão: Região — Norte × Nordeste."
+          description="Compara a média da Nota Geral (NT GER) de dois grupos em cada edição do ENADE. Padrão: Região — Norte × Nordeste."
         />
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <label className={rotulo}>
@@ -258,14 +259,17 @@ export default function EnadeComparar() {
             Sem dados para os grupos selecionados.
           </p>
         ) : (
-          <div ref={chartRef}>
-            <LineComparativoGrupos
-              serieA={serieA}
-              serieB={serieB}
-              labelA={labelA}
-              labelB={labelB}
-            />
-          </div>
+          <>
+            <div ref={chartRef}>
+              <LineComparativoGrupos
+                serieA={serieA}
+                serieB={serieB}
+                labelA={labelA}
+                labelB={labelB}
+              />
+            </div>
+            <p className="mt-2 text-small text-ink-muted">{NOTA_DA_COMPARACAO}</p>
+          </>
         )}
       </Card>
 
@@ -279,9 +283,9 @@ export default function EnadeComparar() {
                 <tr>
                   <th className={`${th} text-left`}>Ano</th>
                   <th className={`${th} text-right`}>{labelA} — GER</th>
-                  <th className={`${th} text-right`}>Cursos · inscrições ({labelA})</th>
+                  <th className={`${th} text-right`}>Cursos com nota · inscrições ({labelA})</th>
                   <th className={`${th} text-right`}>{labelB} — GER</th>
-                  <th className={`${th} text-right`}>Cursos · inscrições ({labelB})</th>
+                  <th className={`${th} text-right`}>Cursos com nota · inscrições ({labelB})</th>
                   <th className={`${th} text-right`}>Δ (A − B)</th>
                 </tr>
               </thead>
@@ -300,13 +304,13 @@ export default function EnadeComparar() {
                         {formatDecimal(a?.media_geral_ger ?? null, 2)}
                       </td>
                       <td className={`${td} text-right`}>
-                        {a ? `${a.total_cursos ?? '—'} · ${formatInt(a.total_registros)}` : '—'}
+                        {a ? `${a.cursos_ano_com_nota ?? a.total_cursos ?? '—'} · ${formatInt(a.total_registros)}` : '—'}
                       </td>
                       <td className={`${td} text-right`}>
                         {formatDecimal(b?.media_geral_ger ?? null, 2)}
                       </td>
                       <td className={`${td} text-right`}>
-                        {b ? `${b.total_cursos ?? '—'} · ${formatInt(b.total_registros)}` : '—'}
+                        {b ? `${b.cursos_ano_com_nota ?? b.total_cursos ?? '—'} · ${formatInt(b.total_registros)}` : '—'}
                       </td>
                       <td className={`${td} text-right font-medium`}>{formatDecimal(delta, 2)}</td>
                     </tr>

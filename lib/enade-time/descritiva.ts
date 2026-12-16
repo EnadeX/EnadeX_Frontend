@@ -32,12 +32,22 @@ export const NOTA_DA_TABELA =
   'Medidas calculadas sobre as médias de curso (uma observação por curso-ano). ' +
   'As edições não são diretamente comparáveis; 2005 e 2008 incluem ingressantes.'
 
-// Nota das tabelas por região e UF: as médias seguem ponderadas por inscrição (como o gráfico); os
-// desvios-padrão saem das médias de curso (campos `desvio_padrao_*_curso_ano` da API).
-export const NOTA_DESVIO =
-  'Médias por inscrição (cada curso pesa pelo número de inscritos). Desvios-padrão calculados entre as ' +
-  'médias de curso (uma observação por curso-ano); sem filtro de ano, reúnem edições que não são ' +
-  'diretamente comparáveis.'
+// Notas das tabelas por região, UF e IES, que têm a mesma unidade da tabela descritiva (resumos da API).
+const UNIDADE_DOS_RESUMOS =
+  'entre os cursos-ano com nota (uma observação por curso em cada edição, sem ponderar pelo número de inscritos). ' +
+  'Sem filtro de ano, reúnem edições que não são diretamente comparáveis.'
+export const NOTA_DOS_RESUMOS = `Médias simples e desvios-padrão ${UNIDADE_DOS_RESUMOS}`
+export const NOTA_DO_RANKING = `Médias simples ${UNIDADE_DOS_RESUMOS}`
+
+// Ressalva da série por edição (gráfico "Por Ano").
+export const NOTA_DA_SERIE =
+  'A linha usa a média simples entre os cursos, a mesma da tabela abaixo. Ela não mede evolução de desempenho: a ' +
+  'prova muda a cada edição, e 2005 e 2008 reúnem ingressantes e toda a área de Computação.'
+
+// Ressalva da comparação entre dois grupos.
+export const NOTA_DA_COMPARACAO =
+  'Média simples entre os cursos de cada grupo. Compare os grupos dentro de cada edição: a prova muda de uma edição ' +
+  'para outra, e 2005 e 2008 reúnem ingressantes e toda a área de Computação.'
 
 /** Curso-ano do recorte que não têm a nota escolhida (n conta só os que têm). */
 export function cursoAnoSemNota(rows: DescritivaAnual[], nota: NotaChave): number {

@@ -6,7 +6,7 @@ import { LIMIAR_AMOSTRA } from '@/lib/enade-time/constants'
 export interface OcorrenciaAmostra {
   grupo: string
   nu_ano: number
-  /** Cursos do grupo no ano (ou inscrições, se a API for antiga e não informar cursos). */
+  /** Cursos do grupo com nota no ano, o n da média (ou inscrições, se a API for antiga). */
   n: number
   unidade: 'cursos' | 'inscrições'
   /** Inscrições do grupo no ano, para contexto. */

@@ -5,7 +5,7 @@ import { QueryBoundary } from '@/app/enade-time/_components/feedback/QueryBounda
 import { Card, CardHeader } from '@/app/enade-time/_components/ui/Card'
 import { formatDecimal, formatInt } from '@/lib/enade-time/format'
 import { useResumoRegiao } from '@/lib/enade-time/hooks/useAnalises'
-import { NOTA_DESVIO } from '@/lib/enade-time/descritiva'
+import { NOTA_DOS_RESUMOS } from '@/lib/enade-time/descritiva'
 import { useFiltrosUrl } from '@/lib/enade-time/hooks/useFiltrosUrl'
 import { tabela, tabelaHead, td, th, trLinha } from '@/lib/enade-time/ui'
 
@@ -32,6 +32,9 @@ export default function EnadeRegional() {
                   <tr>
                     <th className={`${th} text-left`}>Região</th>
                     <th className={`${th} text-right`}>Registros</th>
+                    <th className={`${th} text-right`} title="Cursos-ano com nota geral válida: n da média">
+                      Cursos-ano
+                    </th>
                     <th className={`${th} text-right`}>Média FG</th>
                     <th className={`${th} text-right`}>Mínima FG</th>
                     <th className={`${th} text-right`}>Máxima FG</th>
@@ -47,6 +50,7 @@ export default function EnadeRegional() {
                     <tr key={r.co_regiao} className={trLinha}>
                       <td className={`${td} font-medium`}>{r.nome}</td>
                       <td className={`${td} text-right`}>{formatInt(r.total_registros)}</td>
+                      <td className={`${td} text-right`}>{formatInt(r.cursos_ano_com_nota)}</td>
                       <td className={`${td} text-right`}>{formatDecimal(r.media_geral, 2)}</td>
                       <td className={`${td} text-right`}>{formatDecimal(r.media_min, 2)}</td>
                       <td className={`${td} text-right`}>{formatDecimal(r.media_max, 2)}</td>
@@ -66,7 +70,7 @@ export default function EnadeRegional() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-3 text-small text-ink-muted">{NOTA_DESVIO}</p>
+            <p className="mt-3 text-small text-ink-muted">{NOTA_DOS_RESUMOS}</p>
           </Card>
         </>
       )}

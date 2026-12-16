@@ -46,10 +46,13 @@ export interface FiltrosAnalise {
   co_orgacad?: number
 }
 
+// Resumos: as médias são simples entre os cursos-ano do grupo, como em /analises/descritiva. Só `total_registros`
+// conta inscrições (enade_time, DESIGN_LOG D20).
 export interface ResumoAnual {
   nu_ano: number
   total_registros: number
   total_cursos?: number // cursos distintos; ausente em versões antigas da API
+  cursos_ano_com_nota?: number // cursos-ano com nota geral válida, o n da média; ausente em versões antigas
   media_geral: number | null
   media_min: number | null
   media_max: number | null
@@ -88,6 +91,7 @@ export interface ResumoRegiao {
   nome: string
   total_registros: number
   total_cursos?: number // cursos distintos; ausente em versões antigas da API
+  cursos_ano_com_nota?: number // cursos-ano com nota geral válida, o n da média; ausente em versões antigas
   media_geral: number | null
   media_min: number | null
   media_max: number | null
@@ -106,6 +110,7 @@ export interface ResumoUF {
   co_regiao: number
   total_registros: number
   total_cursos?: number // cursos distintos; ausente em versões antigas da API
+  cursos_ano_com_nota?: number // cursos-ano com nota geral válida, o n da média; ausente em versões antigas
   media_geral: number | null
   media_min: number | null
   media_max: number | null
@@ -124,6 +129,7 @@ export interface ResumoIES {
   co_uf_curso: number
   total_registros: number
   total_cursos?: number // cursos distintos; ausente em versões antigas da API
+  cursos_ano_com_nota?: number // cursos-ano com nota geral válida, o n da média; ausente em versões antigas
   media_geral: number | null
   media_geral_ger: number | null
   media_geral_ce: number | null

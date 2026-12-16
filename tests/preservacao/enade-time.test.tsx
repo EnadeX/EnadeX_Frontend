@@ -6,6 +6,10 @@
 // "Média NT GER" e "Melhor ano" (agregavam/ordenavam edições) e ganhou a tabela descritiva por curso-ano; "Por Região" e
 // "Por UF" trocaram o desvio-padrão por inscrição pelo desvio-padrão por curso-ano. Os retratos dessas telas foram regravados.
 //
+// Segunda exceção (15/12/2026, alinhamento ao artigo do TCC, também não é migração visual): médias dos resumos simples por
+// curso-ano, com o n de cursos com nota; relatório exportado sem "tendência" entre edições; nomes dos grupos 40 e 4004;
+// "Sobre" e "Comparativo" com os textos do artigo. O que o artigo fixa está em tests/enade-time/alinhamento-artigo.test.tsx.
+//
 // O cabeçalho é conferido item a item (a logo é a única parte que o plano permite trocar). Os gráficos do Recharts
 // viram <div> com as props em JSON, sem as de cor e fonte, que podem mudar.
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'

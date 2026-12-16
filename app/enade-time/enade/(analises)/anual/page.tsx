@@ -11,6 +11,7 @@ import { TabelaDescritiva } from '@/app/enade-time/_components/tables/TabelaDesc
 import { Card, CardHeader } from '@/app/enade-time/_components/ui/Card'
 import {
   cursoAnoSemNota,
+  NOTA_DA_SERIE,
   NOTA_DA_TABELA,
   NOTA_PADRAO,
   NOTAS,
@@ -122,13 +123,10 @@ export default function EnadeAnual() {
             <Card>
               <CardHeader
                 title="Média Nota Geral (NT GER) por ano"
-                description="Variação longitudinal das médias da Nota Geral (NT GER) ao longo das edições."
+                description="Média da Nota Geral (NT GER) entre os cursos de cada edição."
               />
               <LineMediaAnual data={rows} />
-              <p className="mt-2 text-small text-ink-muted">
-                A linha usa a média por inscrição (cada curso pesa pelo número de inscritos); a tabela abaixo
-                usa a média simples entre cursos.
-              </p>
+              <p className="mt-2 text-small text-ink-muted">{NOTA_DA_SERIE}</p>
             </Card>
             <SecaoDescritiva desc={desc} />
           </>

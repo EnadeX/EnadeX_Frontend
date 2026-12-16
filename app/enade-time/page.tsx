@@ -215,7 +215,7 @@ export default function EnadeTimeVisaoGeral() {
                   <div className="text-caption text-ink-muted">Edição {r.nu_ano}</div>
                   <div className="font-medium">{formatInt(r.total_registros)} reg.</div>
                   <div className="text-small text-ink-muted">
-                    média {formatDecimal(r.media_geral, 2)}
+                    média NT GER {formatDecimal(r.media_geral_ger, 2)}
                   </div>
                 </li>
               ))}

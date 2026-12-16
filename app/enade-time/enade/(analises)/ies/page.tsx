@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { QueryBoundary } from '@/app/enade-time/_components/feedback/QueryBoundary'
 import { RankingIES } from '@/app/enade-time/_components/tables/RankingIES'
 import { Card, CardHeader } from '@/app/enade-time/_components/ui/Card'
+import { NOTA_DO_RANKING } from '@/lib/enade-time/descritiva'
 import { useResumoIES } from '@/lib/enade-time/hooks/useAnalises'
 import { useFiltrosUrl } from '@/lib/enade-time/hooks/useFiltrosUrl'
 import { campo, rotulo } from '@/lib/enade-time/ui'
@@ -20,7 +21,7 @@ export default function EnadePorIES() {
     <Card>
       <CardHeader
         title="Ranking de IES"
-        description="IES ordenadas por Nota Geral (NT GER), com filtro mínimo de cursos para reduzir ruído de amostras pequenas."
+        description="IES ordenadas pela média da Nota Geral (NT GER) entre os seus cursos, com filtro mínimo de cursos para reduzir ruído de amostras pequenas."
         action={
           <div className="flex items-end gap-3">
             <label className={rotulo}>
@@ -55,7 +56,12 @@ export default function EnadePorIES() {
         }
       />
       <QueryBoundary query={q} isEmpty={(d) => d.length === 0}>
-        {(rows) => <RankingIES items={rows} />}
+        {(rows) => (
+          <>
+            <RankingIES items={rows} />
+            <p className="mt-3 text-small text-ink-muted">{NOTA_DO_RANKING}</p>
+          </>
+        )}
       </QueryBoundary>
     </Card>
   )
