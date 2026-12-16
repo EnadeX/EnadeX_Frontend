@@ -201,7 +201,7 @@ export default function EnadeTimeVisaoGeral() {
       <Card>
         <CardHeader
           title="Status dos dados carregados"
-          description="Carregamento direto da API, por edição do ENADE."
+          description="Direto da API, por edição do ENADE: inscrições e média da Nota Geral (NT GER) entre os cursos."
         />
         <QueryBoundary
           query={anual}
@@ -215,7 +215,7 @@ export default function EnadeTimeVisaoGeral() {
                   <div className="text-caption text-ink-muted">Edição {r.nu_ano}</div>
                   <div className="font-medium">{formatInt(r.total_registros)} reg.</div>
                   <div className="text-small text-ink-muted">
-                    média NT GER {formatDecimal(r.media_geral_ger, 2)}
+                    NT GER {formatDecimal(r.media_geral_ger, 2)}
                   </div>
                 </li>
               ))}
